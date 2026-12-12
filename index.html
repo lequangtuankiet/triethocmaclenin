@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Cuối Kỳ Triết Học Mác - Lênin | 300 Câu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .option-card {
+      transition: all 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:active {
+      transform: scale(0.995);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ==================== HEADER CỐ ĐỊNH ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Logo & Tiêu đề bên trái -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group focus:outline-none cursor-pointer">
+        <div class="w-9 h-9 rounded-xl bg-blue-700 text-white flex items-center justify-center shadow-sm group-hover:bg-blue-800 transition-colors shrink-0">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight block leading-tight">Triết Học Mác - Lênin</span>
+          <span class="text-[11px] font-medium text-slate-500 hidden sm:block">Ôn Thi Cuối Kỳ • Ngân hàng 300 câu</span>
+        </div>
+      </button>
+
+      <!-- Điều hướng bên phải -->
+      <nav class="flex items-center gap-1.5 sm:gap-2">
+        <button id="nav-btn-quiz" onclick="handleNavQuizClick()" class="px-3.5 sm:px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 bg-blue-50 text-blue-700 border border-blue-200/80 cursor-pointer">
+          <i data-lucide="pen-tool" class="w-4 h-4"></i>
+          <span>Làm bài</span>
+        </button>
+
+        <button id="nav-btn-leaderboard" onclick="navigateTo('leaderboard')" class="px-3.5 sm:px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 cursor-pointer">
+          <i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i>
+          <span>Xếp hạng</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- 1. MÀN HÌNH CHÍNH (FORM THIẾT LẬP ĐỀ THI) -->
+    <section id="view-home" class="max-w-xl mx-auto">
+      <div class="text-center mb-6 sm:mb-7">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold mb-3">
+          <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+          <span>Hệ thống luyện thi trắc nghiệm trực tuyến</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Ôn thi Triết học Mác - Lênin
+        </h1>
+        <p class="text-sm sm:text-base text-slate-500 mt-2">
+          Ngân hàng 300 câu chính thức (Chương 1, Chương 2 &amp; Chương 3) theo Giáo trình 2021.
+        </p>
+      </div>
+
+      <!-- Khung Card thiết lập -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <!-- Họ tên hoặc Username -->
+        <div>
+          <label for="input-username" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Họ tên hoặc Username
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <i data-lucide="user" class="w-4 h-4"></i>
+            </div>
+            <input
+              type="text"
+              id="input-username"
+              placeholder="Nhập họ tên (bỏ trống sẽ dùng 'Sinh viên IUH')"
+              class="w-full pl-10 pr-4 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
+            />
+          </div>
+          <p id="hint-username" class="hidden text-xs text-amber-600 mt-1 font-medium"></p>
+        </div>
+
+        <!-- Mã lớp học (ĐH) -->
+        <div>
+          <label for="input-classcode" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Mã lớp học (ĐH)
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <i data-lucide="hash" class="w-4 h-4"></i>
+            </div>
+            <input
+              type="text"
+              id="input-classcode"
+              placeholder="Ví dụ: DHDTMT22A"
+              oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9_]/g, '')"
+              class="w-full pl-10 pr-4 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-sm font-mono uppercase text-slate-900 placeholder-slate-400 placeholder:font-sans placeholder:normal-case focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
+            />
+          </div>
+          <p class="text-xs text-slate-500 mt-1.5">
+            Định dạng hợp lệ: <span class="font-mono text-slate-600">DHDTMT22A, DHDTMT22A_TCTA, DHKTPM22B...</span>
+          </p>
+        </div>
+
+        <!-- Phạm vi ôn tập (300 câu) -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">
+            Phạm vi ôn tập (300 câu)
+          </label>
+          <div id="scope-radio-list" class="space-y-2">
+            <!-- Render bằng JS -->
+          </div>
+        </div>
+
+        <!-- Thứ tự câu hỏi -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">
+            Thứ tự câu hỏi
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              id="order-btn-sequential"
+              onclick="setQuizOrder('sequential')"
+              class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 text-sm font-semibold transition-all border-blue-600 bg-blue-50/80 text-blue-700 cursor-pointer"
+            >
+              <i data-lucide="list-ordered" class="w-4 h-4"></i>
+              <span>Theo thứ tự</span>
+            </button>
+            <button
+              type="button"
+              id="order-btn-random"
+              onclick="setQuizOrder('random')"
+              class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 text-sm font-semibold transition-all border-slate-200 bg-white text-slate-600 hover:border-slate-300 cursor-pointer"
+            >
+              <i data-lucide="shuffle" class="w-4 h-4"></i>
+              <span>Ngẫu nhiên</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chế độ làm bài (Mặc định: Chấm ngay khi chọn) -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">
+            Chế độ làm bài
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              id="feedback-btn-instant"
+              onclick="setFeedbackMode(true)"
+              class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 text-sm font-semibold transition-all border-emerald-600 bg-emerald-50/80 text-emerald-800 cursor-pointer"
+            >
+              <i data-lucide="zap" class="w-4 h-4 text-emerald-600"></i>
+              <span>Chấm ngay khi chọn</span>
+            </button>
+            <button
+              type="button"
+              id="feedback-btn-exam"
+              onclick="setFeedbackMode(false)"
+              class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 text-sm font-semibold transition-all border-slate-200 bg-white text-slate-600 hover:border-slate-300 cursor-pointer"
+            >
+              <i data-lucide="file-check" class="w-4 h-4"></i>
+              <span>Thi thử (Nộp mới chấm)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tùy chọn tiện ích hiển thị & tự động chuyển câu -->
+        <div class="pt-1 border-t border-slate-100 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-600">Chế độ hiển thị:</span>
+            <div class="inline-flex rounded-xl bg-slate-100 p-1">
+              <button type="button" id="mode-btn-single" onclick="setDisplayMode('single')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-blue-700 shadow-xs transition-all cursor-pointer">
+                Từng câu một
+              </button>
+              <button type="button" id="mode-btn-all" onclick="setDisplayMode('all')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+                Tất cả câu trên 1 trang
+              </button>
+            </div>
+          </div>
+
+          <label id="auto-next-wrapper" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer select-none">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="fast-forward" class="w-4 h-4 text-blue-600 shrink-0"></i>
+              <div>
+                <span class="text-xs sm:text-sm font-semibold text-slate-800 block">Tự động qua câu sau (1.2 giây)</span>
+                <span class="text-[11px] text-slate-500">Tự chuyển sang câu tiếp theo sau khi hiện đáp án đúng</span>
+              </div>
+            </div>
+            <input type="checkbox" id="toggle-auto-next" class="w-4 h-4 accent-blue-600 rounded cursor-pointer" />
+          </label>
+        </div>
+
+        <!-- Nút Bắt đầu đề mới -->
+        <div class="pt-1">
+          <button
+            type="button"
+            onclick="startNewQuiz()"
+            class="w-full py-3.5 px-5 rounded-xl bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-bold text-sm sm:text-base shadow-sm shadow-blue-700/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            <span>Bắt đầu đề mới</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Gợi ý phím tắt -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-slate-400">
+        <span class="flex items-center gap-1"><kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600 font-mono">A</kbd>-<kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600 font-mono">D</kbd> chọn đáp án</span>
+        <span>•</span>
+        <span class="flex items-center gap-1"><kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600 font-mono">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600 font-mono">→</kbd> chuyển câu</span>
+      </div>
+    </section>
+
+    <!-- 2. MÀN HÌNH LÀM BÀI THI -->
+    <section id="view-quiz" class="hidden space-y-4">
+      <!-- Thanh trạng thái cố định -->
+      <div class="sticky top-16 z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-xs px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Thông tin thí sinh -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0">
+            <i data-lucide="user-check" class="w-4 h-4"></i>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-1.5">
+              <span id="quiz-student-name" class="font-bold text-sm text-slate-900 truncate">Sinh viên IUH</span>
+              <span id="quiz-student-class" class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px] font-semibold">DHDTMT22A</span>
+            </div>
+            <p id="quiz-scope-badge" class="text-[11px] text-slate-500 truncate">Toàn bộ phạm vi thi (300 câu)</p>
+          </div>
+        </div>
+
+        <!-- Tiến độ + Đồng hồ + Nút hành động -->
+        <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+          <!-- Tiến độ -->
+          <div class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+            <span id="quiz-progress-text">0 / 300</span>
+          </div>
+
+          <!-- Đồng hồ -->
+          <div class="px-2.5 py-1.5 rounded-xl bg-blue-50/80 border border-blue-200/70 text-xs font-mono font-bold text-blue-700 flex items-center gap-1.5">
+            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+            <span id="quiz-timer">00:00</span>
+          </div>
+
+          <!-- Nút gạt nhanh Hiện đáp án ngay -->
+          <button
+            type="button"
+            id="quiz-quick-instant-btn"
+            onclick="toggleQuickInstantFeedback()"
+            title="Bật/tắt chế độ bấm vào ra đáp án luôn"
+            class="px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all flex items-center gap-1.5 bg-emerald-50 border-emerald-300 text-emerald-700 cursor-pointer"
+          >
+            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Hiện đáp án: BẬT</span>
+            <span class="sm:hidden">Đáp án: BẬT</span>
+          </button>
+
+          <!-- Nút mở bảng câu hỏi trên Mobile -->
+          <button type="button" onclick="toggleMobilePalette(true)" class="lg:hidden px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 cursor-pointer">
+            <i data-lucide="grid" class="w-3.5 h-3.5"></i>
+            <span>Bảng câu</span>
+          </button>
+
+          <!-- Nút Thoát -->
+          <button type="button" onclick="confirmExitQuiz()" class="px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+            Thoát
+          </button>
+
+          <!-- Nút Nộp bài -->
+          <button type="button" onclick="confirmSubmitQuiz()" class="px-3.5 sm:px-4 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-xs transition-all flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span>Nộp bài</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bố cục 2 cột (70% Trái - 30% Phải) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Cột trái: Khu vực câu hỏi -->
+        <div class="lg:col-span-8 space-y-4">
+          <div id="quiz-questions-container" class="space-y-4">
+            <!-- Render câu hỏi bằng JS -->
+          </div>
+
+          <!-- Điều hướng Câu trước / Câu sau (chế độ Từng câu một) -->
+          <div id="single-nav-controls" class="bg-white rounded-2xl border border-slate-200 p-3.5 flex items-center justify-between gap-3 shadow-xs">
+            <button type="button" id="btn-prev-q" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-sm font-semibold text-slate-700 flex items-center gap-1.5 transition-all cursor-pointer">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Câu trước</span>
+            </button>
+
+            <span id="single-q-indicator" class="text-xs sm:text-sm font-semibold text-slate-500">
+              Câu 1 / 300
+            </span>
+
+            <button type="button" id="btn-next-q" onclick="nextQuestion()" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 disabled:opacity-40 disabled:pointer-events-none text-sm font-semibold text-white flex items-center gap-1.5 transition-all cursor-pointer">
+              <span>Câu sau</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cột phải: Bảng Danh sách câu hỏi (Desktop) -->
+        <aside class="hidden lg:block lg:col-span-4 sticky top-32 bg-white rounded-2xl border border-slate-200 shadow-xs p-4">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+            <h3 class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
+              <i data-lucide="layout-grid" class="w-4 h-4 text-blue-600"></i>
+              <span>Danh sách câu hỏi</span>
+            </h3>
+            <span id="palette-summary-desktop" class="text-xs font-medium text-slate-500">0/300 đã làm</span>
+          </div>
+
+          <!-- Chú thích màu -->
+          <div id="palette-legend-desktop" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500 mb-3">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs border-2 border-blue-600 inline-block"></span> Đang xem</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-600 inline-block"></span> Đúng</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-rose-600 inline-block"></span> Sai</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm</span>
+          </div>
+
+          <div id="question-palette-desktop" class="grid grid-cols-6 sm:grid-cols-7 gap-1.5 max-h-[58vh] overflow-y-auto pr-1">
+            <!-- Các ô số render bằng JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. MÀN HÌNH KẾT QUẢ & XEM LẠI BÀI LÀM -->
+    <section id="view-result" class="hidden space-y-6">
+      <!-- Thẻ Tổng Kết Điểm -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-slate-100">
+          <div class="text-center md:text-left">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold mb-2">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i>
+              <span>Hoàn thành bài ôn tập</span>
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900" id="res-student-info">Sinh viên IUH • DHDTMT22A</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1" id="res-scope-info">Toàn bộ phạm vi thi (300 câu)</p>
+          </div>
+
+          <!-- Điểm hệ 10 -->
+          <div class="flex items-center gap-4 bg-blue-50/80 border border-blue-200/80 rounded-2xl px-6 py-4">
+            <div class="text-center">
+              <span class="block text-xs font-semibold uppercase tracking-wider text-blue-600">Điểm hệ 10</span>
+              <span id="res-score-10" class="text-3xl sm:text-4xl font-extrabold text-blue-700">0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 chỉ số thống kê -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 my-6">
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70 text-center">
+            <span class="text-xs font-semibold text-emerald-700 block">Số câu đúng</span>
+            <span id="res-correct-count" class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-0.5 block">0 / 0</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200/70 text-center">
+            <span class="text-xs font-semibold text-rose-700 block">Số câu sai</span>
+            <span id="res-wrong-count" class="text-xl sm:text-2xl font-extrabold text-rose-700 mt-0.5 block">0</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <span class="text-xs font-semibold text-slate-600 block">Chưa làm</span>
+            <span id="res-skipped-count" class="text-xl sm:text-2xl font-extrabold text-slate-700 mt-0.5 block">0</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200/70 text-center">
+            <span class="text-xs font-semibold text-indigo-700 block">Thời gian</span>
+            <span id="res-time-taken" class="text-xl sm:text-2xl font-mono font-extrabold text-indigo-700 mt-0.5 block">00:00</span>
+          </div>
+        </div>
+
+        <!-- Các nút hành động sau thi -->
+        <div class="flex flex-wrap items-center justify-center sm:justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" id="btn-retry-wrong" onclick="retryWrongQuestions()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-xs transition-all flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Làm lại các câu sai (<span id="btn-retry-wrong-count">0</span>)</span>
+            </button>
+            <button type="button" onclick="navigateTo('home')" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold shadow-xs transition-all flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>Làm đề mới</span>
+            </button>
+          </div>
+
+          <button type="button" onclick="navigateTo('leaderboard')" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i>
+            <span>Xem Bảng xếp hạng</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chi tiết xem lại bài làm -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
+          <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+            <i data-lucide="file-check-2" class="w-5 h-5 text-blue-600"></i>
+            <span>Chi tiết bài làm</span>
+          </h3>
+
+          <!-- Bộ lọc xem lại -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="setReviewFilter('all')" id="rev-filter-all" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-700 text-white transition-all cursor-pointer">Tất cả</button>
+            <button type="button" onclick="setReviewFilter('correct')" id="rev-filter-correct" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer">Câu đúng</button>
+            <button type="button" onclick="setReviewFilter('wrong')" id="rev-filter-wrong" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer">Câu làm sai</button>
+            <button type="button" onclick="setReviewFilter('skipped')" id="rev-filter-skipped" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer">Chưa làm</button>
+          </div>
+        </div>
+
+        <div id="review-questions-list" class="space-y-4">
+          <!-- Render danh sách xem lại bằng JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TAB XẾP HẠNG (LEADERBOARD) -->
+    <section id="view-leaderboard" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="trophy" class="w-6 h-6 text-amber-500"></i>
+            <span>Bảng Xếp Hạng Ôn Thi</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            Xếp hạng theo Điểm số cao nhất và Thời gian hoàn thành nhanh nhất
+          </p>
+        </div>
+
+        <button type="button" onclick="navigateTo('home')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-xs transition-all flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="pen-tool" class="w-4 h-4"></i>
+          <span>Vào làm bài ngay</span>
+        </button>
+      </div>
+
+      <!-- Bộ lọc Bảng xếp hạng -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 shadow-xs">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Lọc theo phạm vi ôn tập</label>
+          <select id="lb-filter-scope" onchange="renderLeaderboard()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:border-blue-600">
+            <option value="all_scopes">Tất cả phạm vi</option>
+            <option value="all">Toàn bộ phạm vi thi (300 câu)</option>
+            <option value="c1">Chương 1: Khái luận về Triết học (54 câu)</option>
+            <option value="c2_1">Chương 2 - Phần I: Vật chất và Ý thức (57 câu)</option>
+            <option value="c2_2">Chương 2 - Phần II: Phép biện chứng duy vật (62 câu)</option>
+            <option value="c2_3">Chương 2 - Phần III: Lý luận nhận thức (36 câu)</option>
+            <option value="c3">Chương 3: Chủ nghĩa duy vật lịch sử (91 câu)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Tìm theo Mã lớp hoặc Họ tên</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </div>
+            <input
+              type="text"
+              id="lb-search-query"
+              oninput="renderLeaderboard()"
+              placeholder="Ví dụ: DHDTMT22A hoặc Nguyễn Văn A..."
+              class="w-full pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:border-blue-600"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng dữ liệu -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-4 w-16 text-center">Hạng</th>
+                <th class="py-3.5 px-4">Họ tên</th>
+                <th class="py-3.5 px-4">Mã lớp</th>
+                <th class="py-3.5 px-4">Phạm vi</th>
+                <th class="py-3.5 px-4 text-right">Điểm số</th>
+                <th class="py-3.5 px-4 text-center">Số câu đúng</th>
+                <th class="py-3.5 px-4 text-right">Thời gian</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody" class="divide-y divide-slate-100 text-sm">
+              <!-- Render bằng JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200/80 bg-white py-5 mt-8">
+    <div class="max-w-6xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500">
+      Ngân hàng 300 câu ôn thi Triết học Mác - Lênin • Chuẩn Giáo trình 2021
+    </div>
+  </footer>
+
+  <!-- ==================== DRAWER BẢNG CÂU HỎI MOBILE ==================== -->
+  <div id="mobile-palette-modal" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div onclick="toggleMobilePalette(false)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"></div>
+    <div class="fixed bottom-0 inset-x-0 bg-white rounded-t-3xl p-5 max-h-[80vh] flex flex-col shadow-xl">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+        <div>
+          <h3 class="font-bold text-base text-slate-900">Danh sách câu hỏi</h3>
+          <p id="palette-summary-mobile" class="text-xs text-slate-500">0/300 câu đã trả lời</p>
+        </div>
+        <button type="button" onclick="toggleMobilePalette(false)" class="p-2 rounded-xl bg-slate-100 text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="question-palette-mobile" class="grid grid-cols-6 sm:grid-cols-8 gap-2 overflow-y-auto pb-4">
+        <!-- Render bằng JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HỘP THOẠI XÁC NHẬN TÙY CHỈNH (THAY THẾ ALERT/CONFIRM) ==================== -->
+  <div id="custom-dialog" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeDialog()" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div id="dialog-icon-wrap" class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+          <i data-lucide="help-circle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="dialog-title" class="font-bold text-base text-slate-900">Xác nhận</h3>
+          <p id="dialog-message" class="text-sm text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" id="dialog-cancel-btn" onclick="closeDialog()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-sm font-semibold text-slate-700 cursor-pointer">
+          Hủy bỏ
+        </button>
+        <button type="button" id="dialog-confirm-btn" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-sm font-bold text-white cursor-pointer">
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT DỮ LIỆU 300 CÂU & LOGIC ỨNG DỤNG ==================== -->
+  <script>
+    /**
+     * NGÂN HÀNG ĐẦY ĐỦ 300 CÂU HỎI & ĐÁP ÁN TRIẾT HỌC MÁC - LÊNIN (GIÁO TRÌNH 2021)
+     * Được trích xuất nguyên bản 100% từ file trac_nghiem_triet_hoc_mac_lenin_co_dap_an.pdf (Câu 1 -> Câu 300)
+     * Đáp án đúng đã đối chiếu chính xác theo BẢNG ĐÁP ÁN trang 50 (A=0, B=1, C=2, D=3).
+     */
+    const QUESTIONS_DATA = [
+      { id: 1, q: "Triết học ra đời từ những nguồn gốc nào?", opts: ["Nguồn gốc nhận thức và nguồn gốc kinh tế - xã hội.", "Nguồn gốc nhận thức và nguồn gốc xã hội.", "Nguồn gốc tâm lý và nguồn gốc tôn giáo.", "Nguồn gốc tâm lý và nguồn gốc nhận thức."], ans: 1 },
+      { id: 2, q: "Theo quan điểm của Triết học Mác - Lênin, nguồn gốc nhận thức dẫn đến sự ra đời của triết học là gì?", opts: ["Khi xã hội loài người đã có sự phân chia giai cấp.", "Tư duy của con người đạt đến trình độ trừu tượng hóa và khái quát hóa về thế giới khách quan.", "Khi xã hội có sự phân chia giữa nông nghiệp và thủ công nghiệp.", "Khi xã hội có sự phân chia lao động giữa người giàu và người nghèo."], ans: 1 },
+      { id: 3, q: "Theo quan điểm của triết học Mác - Lênin, nguồn gốc xã hội cho sự ra đời của triết học là", opts: ["loài người đã xuất hiện giai cấp, nhà nước.", "nền sản xuất xã hội đã có sự phân công lao động.", "lao động trí óc đã tách khỏi lao động chân tay.", "bao gồm tất cả các đáp án."], ans: 3 },
+      { id: 4, q: "Một trong những nguồn gốc xã hội cho sự ra đời của triết học là", opts: ["nền sản xuất xã hội chưa có sự phân công lao động.", "lao động trí óc đã tách khỏi lao động chân tay.", "xã hội loài người chưa xuất hiện giai cấp, nhà nước.", "lao động cụ thể gắn liền với lao động trừu tượng."], ans: 1 },
+      { id: 5, q: "Một trong những nguồn gốc xã hội cho sự ra đời của triết học là", opts: ["xã hội loài người chưa xuất hiện giai cấp, nhà nước.", "xã hội loài người xuất hiện giai cấp.", "lao động cụ thể gắn liền với lao động trừu tượng.", "lao động trí óc gắn liền với lao động chân tay."], ans: 1 },
+      { id: 6, q: "Ở Trung Quốc, thuật ngữ triết học được hiểu là gì?", opts: ["Triết học là biểu hiện cao của trí tuệ, là sự hiểu biết sâu sắc của con người về toàn bộ thế giới.", "Triết học là sự chiêm ngưỡng thế giới.", "Triết học là yêu thích nghiên cứu.", "Triết học là giải thoát."], ans: 0 },
+      { id: 7, q: "Theo chủ nghĩa Mác - Lênin, triết học là gì?", opts: ["Là hệ thống quan điểm lý luận chung nhất về thế giới và vị trí con người trong thế giới đó.", "Là khoa học về những quy luật vận động, phát triển chung nhất của tự nhiên.", "Là khoa học về những quy luật vận động, phát triển chung nhất của xã hội và tư duy.", "Bao gồm tất cả các đáp án."], ans: 3 },
+      { id: 8, q: "Trong lịch sử triết học, người đầu tiên xác lập đối tượng của triết học một cách hợp lý nhất là", opts: ["C.Mác.", "Feuerbach.", "Hegel.", "Ph.Ăngghen."], ans: 2 },
+      { id: 9, q: "Đối tượng nghiên cứu của triết học ở phương Tây thời Trung cổ là gì?", opts: ["Tập trung nghiên cứu các chủ đề như niềm tin tôn giáo, thiên đường, địa ngục.", "Về nghi thức và văn hóa, tư tưởng.", "Nghiên cứu về tự nhiên, xã hội.", "Nghiên cứu về lịch sử, văn hóa của nhân loại."], ans: 0 },
+      { id: 10, q: "Thế giới quan chung nhất, phổ biến nhất, được sử dụng trong mọi ngành khoa học và trong toàn bộ đời sống xã hội là", opts: ["thế giới quan triết học.", "thế giới quan tôn giáo.", "thế giới quan khoa học.", "thế giới quan huyền thoại."], ans: 0 },
+      { id: 11, q: "Hạt nhân lý luận của thế giới quan theo quan điểm của triết học Mác - Lênin là gì?", opts: ["Triết học.", "Văn hóa.", "Văn học.", "Giáo lý tôn giáo."], ans: 0 },
+      { id: 12, q: "Theo Ph.Ăngghen, vấn đề cơ bản lớn của mọi triết học, đặc biệt là của triết học hiện đại, là vấn đề quan hệ giữa những yếu tố nào?", opts: ["Vật chất và vận động.", "Tư duy và tồn tại.", "Tư duy và nhận thức.", "Tư tưởng và hiện thực."], ans: 1 },
+      { id: 13, q: "Theo Triết học Mác - Lênin, vấn đề cơ bản của triết học là", opts: ["Mối quan hệ giữa vật chất và không gian, thời gian.", "Mối quan hệ giữa ý thức và vận động.", "Mối quan hệ giữa vật chất và ý thức.", "Mối quan hệ giữa ý thức và không gian thời gian."], ans: 2 },
+      { id: 14, q: "Việc giải quyết vấn đề cơ bản của triết học có vai trò như thế nào đối với sự phân loại triết học?", opts: ["Là cơ sở phê phán, bác bỏ chủ nghĩa duy tâm.", "Là bằng chứng đề cao chủ nghĩa duy vật.", "Là dự báo để xây dựng phương pháp luận và thế giới quan cho chủ nghĩa duy vật và chủ nghĩa duy tâm.", "Là tiêu chuẩn để xác định lập trường, thế giới quan của các triết gia và học thuyết của họ."], ans: 3 },
+      { id: 15, q: "Mặt thứ hai trong vấn đề cơ bản của triết học là", opts: ["con người có khả năng nhận thức được thế giới hay không?", "thế giới vật chất có được sinh ra và mất đi hay không?", "vật chất và ý thức cái nào có trước, cái nào có sau?", "cuộc sống của con người sẽ đi về đâu?"], ans: 0 },
+      { id: 16, q: "Giải quyết mặt thứ nhất trong vấn đề cơ bản của triết học đã xác lập nên những trường phái lớn nào?", opts: ["Chủ nghĩa duy vật siêu hình và chủ nghĩa duy vật biện chứng.", "Chủ nghĩa duy vật và chủ nghĩa duy tâm.", "Chủ nghĩa duy tâm và hoài nghi luận.", "Bất khả tri luận và khả tri luận."], ans: 1 },
+      { id: 17, q: "Theo quan điểm của Triết học Mác - Lênin, chủ nghĩa duy vật là", opts: ["khuynh hướng triết học thừa nhận ý thức là tính thứ nhất, vật chất là tính thứ hai.", "trường phái triết học thừa nhận bản nguyên của thế giới là vật chất, vật chất là tính thứ nhất, ý thức là tính thứ hai, vật chất quyết định ý thức.", "khuynh hướng triết học xem vật chất và ý thức cùng tồn tại, chịu sự quy định từ hiện thực khách quan.", "trường phái triết học thừa nhận bản nguyên của thế giới là ý thức, ý thức quyết định vật chất."], ans: 1 },
+      { id: 18, q: "Chủ nghĩa duy vật có những hình thức cơ bản nào?", opts: ["Chủ nghĩa duy vật chất phác, chủ nghĩa duy vật thời cổ đại, chủ nghĩa duy vật siêu hình.", "Chủ nghĩa duy vật chất phác, chủ nghĩa duy vật siêu hình, chủ nghĩa duy vật biện chứng.", "Chủ nghĩa duy vật siêu hình, chủ nghĩa duy vật thế kỷ XV – XVIII, chủ nghĩa duy vật trước C.Mác.", "Chủ nghĩa duy vật thời cổ đại, chủ nghĩa duy vật biện chứng, chủ nghĩa duy vật lịch sử."], ans: 1 },
+      { id: 19, q: "Hình thức đầu tiên của chủ nghĩa duy vật là", opts: ["chủ nghĩa duy vật siêu hình.", "chủ nghĩa duy vật chất phác.", "chủ nghĩa duy vật biện chứng.", "chủ nghĩa duy vật thế kỷ XV – XVIII."], ans: 1 },
+      { id: 20, q: "Quan điểm triết học nào xem thế giới như một cỗ máy khổng lồ mà mỗi bộ phận tạo nên thế giới đó về cơ bản ở trong trạng thái biệt lập và tĩnh tại?", opts: ["Chủ nghĩa duy tâm khách quan.", "Chủ nghĩa duy vật siêu hình.", "Chủ nghĩa duy vật chất phác.", "Chủ nghĩa duy vật biện chứng."], ans: 1 },
+      { id: 21, q: "Về tư tưởng, vai trò tích cực của chủ nghĩa duy vật siêu hình thế kỷ XV - XVIII là", opts: ["triết học phục vụ giai cấp thống trị.", "tạo ra bước ngoặt cách mạng trong lịch sử triết học.", "chống lại thế giới quan duy tâm, tôn giáo.", "thời kỳ chuyển tiếp cho sự phát triển rực rỡ của khoa học."], ans: 2 },
+      { id: 22, q: "Hình thức phát triển cao nhất của chủ nghĩa duy vật là", opts: ["chủ nghĩa duy vật chất phác.", "chủ nghĩa duy vật siêu hình.", "chủ nghĩa duy vật biện chứng.", "Chủ nghĩa duy vật trước C.Mác."], ans: 2 },
+      { id: 23, q: "Theo quan điểm của Triết học Mác - Lênin, chủ nghĩa duy tâm là", opts: ["khuynh hướng triết học thừa nhận vật chất là tính thứ nhất, ý thức là tính thứ hai, vật chất quyết định ý thức.", "khuynh hướng triết học thừa nhận vật chất và ý thức cùng tồn tại, chịu sự quy định từ hiện thực khách quan.", "trường phái triết học thừa nhận bản nguyên của thế giới là ý thức, ý thức là tính thứ nhất, vật chất là tính thứ hai, ý thức quyết định vật chất.", "trường phái triết học khẳng định cơ sở đầu tiên của mọi vật trong vũ trụ là vật chất."], ans: 2 },
+      { id: 24, q: "Chủ nghĩa duy tâm có những hình thức cơ bản nào?", opts: ["Chủ nghĩa hoài nghi và thuyết bất khả tri.", "Chủ nghĩa duy danh và chủ nghĩa duy thực.", "Chủ nghĩa duy tâm khách quan và chủ nghĩa duy tâm chủ quan.", "Chủ nghĩa thực chứng và chủ nghĩa thực dụng."], ans: 2 },
+      { id: 25, q: "Khẳng định tính thứ nhất của ý thức, chủ nghĩa duy tâm chủ quan coi ý thức là", opts: ["ý niệm tuyệt đối.", "tinh thần thế giới.", "ý thức con người.", "ý thức thần thánh."], ans: 2 },
+      { id: 26, q: "Chủ nghĩa duy vật và chủ nghĩa duy tâm đối lập nhau về phương diện nào?", opts: ["Phương pháp luận.", "Nhân sinh quan.", "Thế giới quan.", "Nhận thức luận."], ans: 2 },
+      { id: 27, q: "Nhà triết học nào thừa nhận vật chất và ý thức là hai bản nguyên song song cùng tồn tại, cùng quyết định nguồn gốc và sự vận động của thế giới?", opts: ["Descartes.", "Democritos.", "Plato.", "Newton."], ans: 0 },
+      { id: 28, q: "Trường phái triết học nào giải thích thế giới bằng cả hai bản nguyên vật chất và tinh thần cùng quyết định nguồn gốc và sự vận động của thế giới?", opts: ["Nhị nguyên luận.", "Nhất nguyên luận duy tâm.", "Nhất nguyên luận.", "Nhất nguyên luận duy vật."], ans: 0 },
+      { id: 29, q: "Giải quyết mặt thứ hai trong vấn đề cơ bản của triết học đã xác lập nên những trường phái lớn nào?", opts: ["Khả tri luận và bất khả tri luận.", "Chủ nghĩa duy vật và chủ nghĩa duy tâm.", "Chủ nghĩa duy tâm khách quan và chủ nghĩa duy tâm chủ quan.", "Chủ nghĩa duy thực và chủ nghĩa duy danh."], ans: 0 },
+      { id: 30, q: "Học thuyết triết học nào khẳng định con người có khả năng nhận thức được thế giới?", opts: ["Học thuyết khả tri luận.", "Học thuyết bất khả tri luận.", "Học thuyết hoài nghi luận.", "Học thuyết nhị nguyên luận."], ans: 0 },
+      { id: 31, q: "Trường phái triết học nào thừa nhận sự tồn tại của các sự vật, hiện tượng của thế giới nhưng phủ nhận đặc trưng “tự thân tồn tại” của chúng?", opts: ["Chủ nghĩa duy tâm.", "Chủ nghĩa duy vật.", "Chủ nghĩa duy vật siêu hình.", "Chủ nghĩa duy vật biện chứng."], ans: 0 },
+      { id: 32, q: "Điểm tương đồng của các quan niệm duy vật về vật chất thời cổ đại là", opts: ["đồng nhất vật chất với vật thể.", "đồng nhất vật chất với giới tự nhiên.", "đồng nhất vật chất với hiện tượng siêu nhiên.", "đồng nhất vật chất với ý thức."], ans: 0 },
+      { id: 33, q: "Ưu điểm của các nhà triết học duy vật trước C.Mác là", opts: ["thừa nhận sự tồn tại khách quan của thế giới vật chất, lấy bản thân giới tự nhiên để giải thích tự nhiên.", "thừa nhận sự tồn tại của các sự vật, hiện tượng của thế giới nhưng phủ nhận đặc trưng “tự thân tồn tại” của chúng.", "cơ sở lý luận cho sự phát triển của khoa học tự nhiên.", "cơ sở khoa học để giải thích và cải tạo thế giới."], ans: 0 },
+      { id: 34, q: "Nhà triết học nào cho rằng cơ sở đầu tiên của mọi vật trong vũ trụ là Apeirôn - một dạng vật chất đơn nhất, vô định, vô hạn và tồn tại vĩnh viễn?", opts: ["Anaximander.", "Thales.", "Democritos.", "Heraclitus."], ans: 0 },
+      { id: 35, q: "Nhà triết học Anaximander cho rằng cơ sở đầu tiên của mọi vật trong vũ trụ là gì?", opts: ["Một dạng vật chất đơn nhất, vô định, vô hạn và tồn tại vĩnh viễn - Apeirôn.", "Một dạng vật chất với những hạt nhỏ nhất, không thể phân chia và tồn tại vĩnh viễn.", "Một dạng vật chất với những hạt nhỏ nhất, không thể phân chia - Nguyên tử.", "Một dạng vật chất đơn nhất, vô định và tồn tại vĩnh viễn - không khí."], ans: 0 },
+      { id: 36, q: "Nhà triết học Leucippus và Democritos quan niệm cơ sở đầu tiên của mọi vật trong vũ trụ là", opts: ["Nguyên tử.", "Kim, mộc, thủy, hỏa, thổ.", "Đất, nước, lửa, gió.", "Apeirôn."], ans: 0 },
+      { id: 37, q: "Quan niệm về vật chất của chủ nghĩa duy vật siêu hình thế kỷ XVII - XVIII?", opts: ["Đồng nhất vật chất với thế giới hiện thực khách quan.", "Đồng nhất vật chất với khối lượng.", "Đồng nhất vật chất với ý thức.", "Đồng nhất vật chất với tri thức."], ans: 1 },
+      { id: 38, q: "Phương pháp tư duy nào chi phối chủ nghĩa duy vật thế kỷ XVII – XVIII?", opts: ["Phương pháp tư duy biện chứng.", "Phương pháp tư duy siêu hình.", "Phương pháp biện chứng duy tâm.", "Phương pháp biện chứng duy vật."], ans: 1 },
+      { id: 39, q: "Quan điểm triết học nào xem vật chất, vận động, không gian, thời gian như những thực thể khác nhau, không có mối liên hệ nội tại với nhau?", opts: ["Chủ nghĩa duy vật biện chứng Mác - Lênin.", "Chủ nghĩa duy vật siêu hình thế kỷ XVII - XVIII.", "Chủ nghĩa duy tâm khách quan.", "Chủ nghĩa duy tâm chủ quan."], ans: 1 },
+      { id: 40, q: "Định nghĩa vật chất của V.I.Lênin được đề cập trong tác phẩm nào?", opts: ["Nhà nước và cách mạng.", "Chủ nghĩa duy vật và Chủ nghĩa kinh nghiệm phê phán.", "Bút ký triết học.", "Sáng kiến vĩ đại."], ans: 1 },
+      { id: 41, q: "Điền vào chỗ trống để hoàn thiện định nghĩa vật chất của V.I.Lênin: “Vật chất là một phạm trù triết học dùng để chỉ thực tại khách quan được đem lại cho con người trong ..., được ... của chúng ta chép lại, chụp lại, phản ánh, và tồn tại không lệ thuộc vào ...”.", opts: ["tư tưởng; cảm giác; lý tưởng.", "cảm giác; cảm giác; cảm giác.", "tri thức; tri thức; tri thức.", "ý thức; tư tưởng; lý luận."], ans: 1 },
+      { id: 42, q: "Định nghĩa vật chất của V.I.Lênin đã khẳng định thuộc tính cơ bản nhất của mọi dạng vật chất là gì?", opts: ["Tác động qua lại lẫn nhau.", "Tồn tại khách quan.", "Có cấu trúc là hạt cơ bản.", "Không có hình dạng cụ thể."], ans: 1 },
+      { id: 43, q: "Một trong những nội dung định nghĩa vật chất của V.I.Lênin là?", opts: ["Vật chất là tính thứ hai - cái tồn tại bên ngoài ý thức của con người.", "Vật chất là thực tại khách quan - cái tồn tại hiện thực bên ngoài ý thức và không lệ thuộc vào ý thức.", "Vật chất là cái mà khi tác động vào giác quan của con người thì không đem lại cho con người cảm giác.", "Vật chất luôn luôn đồng nhất với khối lượng."], ans: 1 },
+      { id: 44, q: "Một trong những nội dung định nghĩa vật chất của V.I.Lênin là", opts: ["vật chất là tính thứ hai - cái tồn tại bên ngoài ý thức của con người.", "vật chất là cái mà khi tác động vào các giác quan con người thì đem lại cho con người cảm giác.", "vật chất là cái mà khi tác động vào giác quan của con người thì không đem lại cho con người cảm giác.", "vật chất luôn luôn đồng nhất với khối lượng, khi tác động vào các cảm giác con người thì đem lại cho con người cảm giác."], ans: 1 },
+      { id: 45, q: "Một trong những nội dung định nghĩa vật chất của V.I.Lênin là", opts: ["vật chất là tính thứ hai - cái tồn tại bên ngoài ý thức của con người.", "vật chất là cái mà ý thức chẳng qua chỉ là sự phản ánh của nó.", "vật chất là cái mà khi tác động vào giác quan của con người thì không đem lại cho con người cảm giác.", "vật chất luôn luôn đồng nhất với khối lượng, khi tác động vào các giác quan con người thì đem lại cho con người cảm giác."], ans: 1 },
+      { id: 46, q: "Theo chủ nghĩa duy vật biện chứng, vận động là gì?", opts: ["Vận động là sự biến đổi của vật chất về mặt số lượng.", "Vận động bao gồm tất cả mọi sự thay đổi và mọi quá trình diễn ra trong vũ trụ, kể từ sự thay đổi vị trí đơn giản cho đến tư duy.", "Vận động là sự thay đổi chỉ diễn ra bên trong tư duy con người.", "Vận động là sự thay đổi vị trí của vật thể trong không gian."], ans: 1 },
+      { id: 47, q: "Theo chủ nghĩa duy vật biện chứng, đặc điểm vận động của vật chất là", opts: ["vận động là do lực hút và lực đẩy của vật thể.", "vận động của vật chất là tự thân vận động và mang tính phổ biến.", "vận động là do lực hút của Trái đất.", "vận động là do thần thánh sáng tạo."], ans: 1 },
+      { id: 48, q: "Theo Triết học Mác - Lênin, vật chất có những hình thức vận động cơ bản nào?", opts: ["Cơ học, vật lý, sinh học và xã hội.", "Cơ học, vật lý, hóa học, sinh học và xã hội.", "Cơ học, hóa học và xã hội.", "Cơ học, vật lý, hóa học và sinh học."], ans: 1 },
+      { id: 49, q: "Theo chủ nghĩa duy vật biện chứng, hình thức vận động thấp nhất và giản đơn nhất là", opts: ["vận động hóa học.", "vận động cơ học.", "vận động của thế giới sinh vật.", "vận động xã hội."], ans: 1 },
+      { id: 50, q: "Theo chủ nghĩa duy vật biện chứng, hình thức vận động cao nhất và phức tạp nhất là", opts: ["vận động của các hành tinh.", "vận động xã hội.", "vận động của phản ứng hạt nhân.", "vận động sinh học."], ans: 1 },
+      { id: 51, q: "Theo chủ nghĩa duy vật biện chứng, đáp án nào sau đây là sai khi nói về đứng im?", opts: ["Đứng im chỉ xảy ra với một hình thức vận động nào đó.", "Đứng im chỉ là sự biểu hiện của một trạng thái vận động - vận động trong thăng bằng.", "Đứng im là tuyệt đối.", "Đứng im chỉ xảy ra trong một mối quan hệ nhất định."], ans: 2 },
+      { id: 52, q: "Trạng thái vận động nào chưa làm thay đổi cơ bản về chất của sự vật?", opts: ["Vận động trong không gian.", "Vận động từ quá khứ đến tương lai.", "Vận động trong thăng bằng.", "Vận động ngoài thời gian."], ans: 2 },
+      { id: 53, q: "Phạm trù nào dùng để chỉ hình thức tồn tại của vật chất?", opts: ["Khoảng không trống rỗng.", "Môi trường chân không.", "Không gian và thời gian.", "Không gian bất biến."], ans: 2 },
+      { id: 54, q: "Hình thức tồn tại của vật chất xét về mặt quảng tính, sự cùng tồn tại, trật tự, kết cấu và sự tác động lẫn nhau được gọi là gì?", opts: ["Mối liên hệ.", "Thời gian.", "Không gian.", "Vận động."], ans: 2 },
+      { id: 55, q: "Hình thức tồn tại của vật chất vận động xét về mặt độ dài diễn biến, sự kế tiếp của các quá trình được gọi là gì?", opts: ["Không gian.", "Quảng tính.", "Thời gian.", "Vận động."], ans: 2 },
+      { id: 56, q: "Theo chủ nghĩa duy vật biện chứng, khẳng định nào sau đây là đúng?", opts: ["Không gian và thời gian tồn tại thuần túy ngoài vật chất.", "Không gian và thời gian phụ thuộc vào cảm giác của con người.", "Không gian và thời gian là những hình thức tồn tại của vật chất vận động, không tách rời vật chất vận động.", "Không gian và thời gian tồn tại là do thói quen của con người quy định."], ans: 2 },
+      { id: 57, q: "Theo Triết học Mác - Lênin, tiền đề cho sự thống nhất của thế giới là gì?", opts: ["Tồn tại của cảm giác.", "Tính đa dạng, phong phú.", "Tồn tại của thế giới.", "Tính chủ quan."], ans: 2 },
+      { id: 58, q: "Theo chủ nghĩa duy vật biện chứng, phạm trù nào dùng để chỉ tính có thực của thế giới xung quanh con người?", opts: ["Thực tại chủ quan.", "Thực chứng.", "Tồn tại.", "Hiện thực chủ quan."], ans: 2 },
+      { id: 59, q: "Khẳng định nào sau đây là đúng theo quan điểm của chủ nghĩa duy vật biện chứng về tính thống nhất vật chất của thế giới?", opts: ["Vật chất, ý thức xuất hiện đồng thời và có sự tác động qua lại.", "Thế giới vật chất được sinh ra và không bị mất đi.", "Bản chất của thế giới là vật chất, thế giới thống nhất ở tính vật chất.", "Thế giới vật chất là cái có trước, tồn tại phụ thuộc vào ý thức con người."], ans: 2 },
+      { id: 60, q: "Quan điểm triết học nào khẳng định thế giới vật chất không do ai sinh ra và cũng không tự mất đi, tồn tại vĩnh viễn, vô hạn và vô tận?", opts: ["Chủ nghĩa duy tâm.", "Bất khả tri luận.", "Chủ nghĩa duy vật biện chứng.", "Hoài nghi luận."], ans: 2 },
+      { id: 61, q: "Theo chủ nghĩa duy vật biện chứng, cấp độ cao nhất của cấu trúc vật chất là gì?", opts: ["Giới tự nhiên.", "Sự thống nhất của các thiên thể, thiên hà.", "Sự thống nhất giới vô sinh và hữu sinh.", "Xã hội loài người."], ans: 3 },
+      { id: 62, q: "Trường phái triết học nào quan niệm ý thức là nguyên thể đầu tiên, tồn tại vĩnh viễn, là nguyên nhân sinh thành, chi phối sự tồn tại, biến đổi của toàn bộ thế giới vật chất?", opts: ["Chủ nghĩa duy vật siêu hình.", "Chủ nghĩa duy vật biện chứng.", "Chủ nghĩa nhị nguyên.", "Chủ nghĩa duy tâm."], ans: 3 },
+      { id: 63, q: "Nhà triết học nào khẳng định thế giới “ý niệm”, hay “ý niệm tuyệt đối” là bản thể, sinh ra toàn bộ thế giới hiện thực?", opts: ["Anaximander.", "Berkeley.", "Democritos.", "Hegel."], ans: 3 },
+      { id: 64, q: "Theo chủ nghĩa duy vật biện chứng, nguồn gốc xã hội của ý thức là", opts: ["tình cảm, niềm tin và sự hòa hợp.", "hoạt động giao tiếp và ngôn ngữ.", "tập quán, truyền thống và niềm tin.", "lao động và ngôn ngữ."], ans: 3 },
+      { id: 65, q: "Điền vào chỗ trống để hoàn thiện khẳng định sau đây của Ph.Ăngghen: “Trước hết là ...; sau lao động và đồng thời với lao động là ...; đó là hai sức kích thích chủ yếu đã ảnh hưởng đến bộ óc của con vượn, làm cho bộ óc đó dần dần chuyển thành bộ óc con người”.", opts: ["ngôn ngữ; tư tưởng.", "hoạt động; tư duy.", "tự nhiên; xã hội.", "lao động; ngôn ngữ."], ans: 3 },
+      { id: 66, q: "Theo Triết học Mác - Lênin, hình thức phản ánh cao nhất trong thế giới vật chất là", opts: ["phản ánh sinh học.", "phản ánh tâm lý.", "phản ánh vật lý, hóa học.", "phản ánh ý thức."], ans: 3 },
+      { id: 67, q: "Theo quan điểm của chủ nghĩa duy vật biện chứng, bản chất của ý thức là", opts: ["năng lực của mọi dạng vật chất.", "sự phản ánh một chiều hiện thực khách quan vào bộ óc con người.", "trực giác của con người.", "hình ảnh chủ quan của thế giới khách quan, là quá trình phản ánh tích cực, sáng tạo hiện thực khách quan của óc người."], ans: 3 },
+      { id: 68, q: "Một trong những đặc trưng bản chất của ý thức là", opts: ["tiếp nhận thông tin của chủ thể nhận thức đối với khách thể nhận thức.", "xử lý thông tin.", "sự thích nghi.", "ý thức có đặc tính tích cực, sáng tạo, gắn bó chặt chẽ với thực tiễn xã hội."], ans: 3 },
+      { id: 69, q: "Khẳng định nào sau đây là đúng về bản chất của ý thức?", opts: ["Ý thức là hình ảnh phản chiếu thế giới khách quan.", "Ý thức là sự suy diễn của con người.", "Ý thức là tượng trưng cho các sự vật.", "Ý thức là hình ảnh chủ quan của thế giới khách quan."], ans: 3 },
+      { id: 70, q: "Các lớp cấu trúc của ý thức gồm", opts: ["tri thức, suy tư, trực giác, ký ức.", "kiến thức, tri thức, tiềm thức, vô thức.", "tri thức, tiềm thức, lý trí và kinh nghiệm.", "tri thức, tình cảm, niềm tin, ý chí."], ans: 3 },
+      { id: 71, q: "Nội dung và phương thức tồn tại cơ bản của ý thức là gì?", opts: ["Tri thức.", "Tình cảm.", "Ý chí.", "Niềm tin."], ans: 0 },
+      { id: 72, q: "Những cố gắng, nỗ lực, khả năng huy động mọi tiềm năng trong mỗi con người vào hoạt động để có thể vượt qua mọi trở ngại, đạt mục đích đề ra được gọi là gì?", opts: ["Ý chí.", "Trình độ.", "Tri thức.", "Niềm tin."], ans: 0 },
+      { id: 73, q: "Khi xem xét ý thức theo chiều sâu của thế giới nội tâm con người, các cấp độ của ý thức bao gồm", opts: ["tự ý thức, tiềm thức, vô thức.", "tiềm thức, hồi ức, vô thức.", "tri thức, tình cảm, ý chí.", "tri thức, tình cảm, niềm tin."], ans: 0 },
+      { id: 74, q: "Những tri thức mà chủ thể có từ trước gần như đã thành bản năng, kỹ năng nằm trong tầng sâu ý thức của chủ thể, là ý thức dưới dạng tiềm tàng được gọi là gì?", opts: ["Tiềm thức.", "Tự ý thức.", "Tình cảm.", "Ý chí."], ans: 0 },
+      { id: 75, q: "Những hiện tượng tâm lý không phải do lý trí điều khiển, nằm ngoài phạm vi của lý trí mà ý thức không kiểm soát được trong một lúc nào đó được gọi là gì?", opts: ["Vô thức.", "Tiềm thức.", "Tự ý thức.", "Tình cảm."], ans: 0 },
+      { id: 76, q: "Chọn đáp án đúng nhất về vai trò của vật chất đối với ý thức theo quan điểm của chủ nghĩa duy vật biện chứng:", opts: ["Vật chất quyết định nguồn gốc, nội dung, bản chất, sự vận động và phát triển của ý thức.", "Vật chất quyết định nguồn gốc, nội dung của ý thức.", "Vật chất quyết định nội dung, bản chất của ý thức.", "Vật chất quyết định bản chất, sự vận động và phát triển của ý thức."], ans: 0 },
+      { id: 77, q: "Theo chủ nghĩa duy vật biện chứng, sự tác động của ý thức đối với vật chất phải thông qua hoạt động nào của con người?", opts: ["Thông qua hoạt động thực tiễn của con người.", "Thông qua hoạt động khoa học của con người.", "Thông qua hoạt động học tập của con người.", "Thông qua việc con người giải thích về thế giới."], ans: 0 },
+      { id: 78, q: "Từ mối quan hệ giữa vật chất và ý thức trong Triết học Mác - Lênin, rút ra nguyên tắc phương pháp luận gì?", opts: ["Nguyên tắc tôn trọng tính khách quan kết hợp với phát huy tính năng động chủ quan.", "Nguyên tắc nói đi đôi với làm.", "Nguyên tắc toàn diện.", "Nguyên tắc thống nhất giữa lý thuyết với thực hành."], ans: 0 },
+      { id: 79, q: "Khái niệm nào dùng để chỉ biện chứng của bản thân thế giới tồn tại khách quan, độc lập với ý thức con người?", opts: ["Biện chứng khách quan.", "Biện chứng chủ quan.", "Tư duy biện chứng.", "Biện chứng của tư duy."], ans: 0 },
+      { id: 80, q: "Khái niệm nào là sự phản ánh biện chứng khách quan vào đầu óc của con người, là biện chứng của chính quá trình nhận thức, là biện chứng của tư duy phản ánh hiện thực khách quan vào bộ óc con người?", opts: ["Biện chứng chủ quan.", "Biện chứng khách quan.", "Tư duy khách quan.", "Hiện thực chủ quan."], ans: 0 },
+      { id: 81, q: "Trong tác phẩm Chống Đuyrinh, khi bàn về các quy luật, Ph.Ăngghen định nghĩa phép biện chứng là gì?", opts: ["Toàn bộ những quan niệm về thế giới, về vị trí của con người trong thế giới đó, về chính bản thân và cuộc sống của con người và loài người.", "Chẳng qua chỉ là môn khoa học về những quy luật phổ biến của sự vận động và sự phát triển của tự nhiên, của xã hội loài người và của tư duy.", "Khoa học lý luận nghiên cứu những vấn đề chung nhất của giới tự nhiên, của tư duy con người nói riêng với thế giới xung quanh.", "Khoa học về sự thống nhất giữa lý luận và thực tiễn."], ans: 1 },
+      { id: 82, q: "Theo Triết học Mác - Lênin, phép biện chứng duy vật giữ vai trò gì?", opts: ["Tạo ra chức năng phương pháp luận chung nhất.", "Là một hình thức tư duy hiệu quả quan trọng nhất đối với khoa học.", "Giúp định hướng việc đề ra các nguyên tắc tương ứng trong hoạt động nhận thức và thực tiễn.", "Bao gồm tất cả các đáp án."], ans: 3 },
+      { id: 83, q: "Phép biện chứng duy vật bao gồm những nguyên lý cơ bản nào?", opts: ["Nguyên lý về sự tồn tại khách quan và nguyên lý phát triển của sự vật.", "Nguyên lý về mối liên hệ phổ biến và nguyên lý về sự phát triển.", "Nguyên lý về sự vận động và nguyên lý đứng im của sự vật.", "Nguyên lý về tính liên tục và nguyên lý về tính gián đoạn của thế giới vật chất."], ans: 1 },
+      { id: 84, q: "Theo Triết học Mác - Lênin, phạm trù nào dùng để chỉ các mối ràng buộc tương hỗ, quy định và ảnh hưởng lẫn nhau giữa các yếu tố, bộ phận trong một đối tượng hoặc giữa các đối tượng với nhau?", opts: ["Nguyên nhân.", "Mối liên hệ.", "Kết quả.", "Chuyển hóa."], ans: 1 },
+      { id: 85, q: "Chọn cụm từ thích hợp điền vào chỗ trống: “Mối liên hệ là một phạm trù triết học dùng để chỉ các mối ràng buộc tương hỗ,... giữa các yếu tố, bộ phận trong một đối tượng hoặc giữa các đối tượng với nhau”.", opts: ["Quan niệm của con người về những liên kết tất yếu.", "Quy định và ảnh hưởng lẫn nhau.", "Những sự đồng nhất về tính chất, hình thức bề ngoài.", "Bản tính tự nhiên của sự vận động."], ans: 1 },
+      { id: 86, q: "Theo Triết học Mác - Lênin, phạm trù nào thể hiện quan hệ giữa hai đối tượng nếu sự thay đổi của một trong số chúng nhất định làm đối tượng kia thay đổi?", opts: ["Quan hệ.", "Liên hệ.", "Liên quan.", "Cô lập."], ans: 0 },
+      { id: 87, q: "Nhà triết học duy tâm nào quan niệm “ý niệm tuyệt đối là nền tảng của mối liên hệ giữa các đối tượng”?", opts: ["Berkeley.", "Hegel.", "Democritos.", "Anaximander."], ans: 1 },
+      { id: 88, q: "Nhà triết học duy tâm Berkeley quan niệm nền tảng của mối liên hệ giữa các đối tượng là", opts: ["nhận thức.", "cảm giác.", "ý chí.", "niềm tin."], ans: 1 },
+      { id: 89, q: "Theo quan điểm của Triết học Mác - Lênin, cơ sở của sự tồn tại đa dạng các mối liên hệ giữa các sự vật, hiện tượng là", opts: ["sự phản ánh của thế giới vật chất.", "tính thống nhất vật chất của thế giới.", "sự quy định của con người nhằm mô tả sự liên kết giữa các sự vật, hiện tượng.", "tính tồn tại khách quan của các dạng vật chất hữu hình."], ans: 1 },
+      { id: 90, q: "Theo quan điểm chủ nghĩa duy vật biện chứng, mối liên hệ phổ biến bao gồm những tính chất nào?", opts: ["Tính kế thừa; tính phong phú; tính đa dạng.", "Tính khách quan; tính phổ biến; tính đa dạng, phong phú.", "Tính đa dạng; tính kế thừa; tính chu kỳ.", "Tính chu kỳ; tính kế thừa; tính phổ biến."], ans: 1 },
+      { id: 91, q: "Theo Triết học Mác - Lênin, cơ sở lý luận của nguyên tắc toàn diện là", opts: ["nguyên lý về sự phát triển.", "nguyên lý về mối liên hệ phổ biến.", "nguyên lý chủ quan.", "nguyên lý khách quan."], ans: 1 },
+      { id: 92, q: "Theo quan điểm Triết học Mác - Lênin phát triển là", opts: ["phát triển là quá trình tiến lên liên tục, không có những bước quanh co phức tạp.", "phát triển là quá trình vận động từ thấp đến cao, từ kém hoàn thiện đến hoàn thiện hơn, từ chất cũ đến chất mới ở trình độ cao hơn.", "phát triển là do tác động của lực siêu tự nhiên thần bí tôn giáo quyết định.", "phát triển là do tác động của giới tự nhiên sinh ra."], ans: 1 },
+      { id: 93, q: "Chọn cụm từ thích hợp điền vào chỗ trống: “Tiến hóa là một dạng của phát triển, ... và thường là sự biến đổi hình thức của tồn tại xã hội từ đơn giản đến phức tạp”.", opts: ["Diễn ra nhanh chóng.", "Diễn ra theo cách từ từ.", "Diễn ra chậm.", "Diễn ra liên tiếp."], ans: 1 },
+      { id: 94, q: "Chọn cụm từ thích hợp điền vào chỗ trống: “Tiến bộ là một quá trình biến đổi hướng tới cải thiện thực trạng xã hội từ chỗ ... so với thời điểm ban đầu”.", opts: ["Hoàn thiện nhanh.", "Chưa hoàn thiện đến hoàn thiện hơn.", "Hoàn thiện nhanh hơn.", "Chưa hoàn thiện."], ans: 1 },
+      { id: 95, q: "Theo Triết học Mác - Lênin, nguồn gốc bên trong của sự vận động, phát triển của các sự vật, hiện tượng trong thế giới là", opts: ["sự đấu tranh giữa các mặt đối lập bên trong sự vật, hiện tượng.", "sự tuần hoàn, lặp đi, lặp lại giữa các sự vật.", "sự vận động của các sự vật, hiện tượng.", "sự thống nhất, chưa hoàn thiện giữa các mặt đối lập."], ans: 1 },
+      { id: 96, q: "Theo Triết học Mác - Lênin, sự phát triển bao gồm những tính chất nào?", opts: ["Tính khách quan; tính phổ biến; tính kế thừa; tính đa dạng, phong phú.", "Tính tăng lên và giảm đi của sự vật.", "Tính phát triển; tính liên tục; tính đa dạng, phong phú; tính lặp lại.", "Tính toàn diện; tính lịch sử - cụ thể."], ans: 0 },
+      { id: 97, q: "Chọn đáp án đúng theo nguyên lý về sự phát triển của Triết học Mác - Lênin?", opts: ["Phát triển chỉ là một trường hợp đặc biệt của vận động, chỉ khái quát xu hướng chung của vận động là vận động đi lên của sự vật, hiện tượng mới trong quá trình thay thế sự vật, hiện tượng cũ.", "Phát triển là một quá trình tiến lên liên tục trơn tru, không có những bước quanh co phức tạp, không có mâu thuẫn.", "Phát triển do tác động của những thế lực siêu tự nhiên thần bí tôn giáo hoặc của ý thức nói chung.", "Phát triển do tác động của giới tự nhiên gây ra."], ans: 0 },
+      { id: 98, q: "Nghiên cứu nguyên lý về sự phát triển giúp chúng ta nhận thức được rằng, muốn nắm được bản chất, khuynh hướng phát triển của sự vật, hiện tượng thì phải tự giác tuân thủ nguyên tắc:", opts: ["Nguyên tắc phát triển.", "Nguyên tắc nói đi đôi với làm.", "Nguyên tắc tôn trọng khách quan.", "Nguyên tắc thống nhất giữa lý luận và thực tiễn."], ans: 0 },
+      { id: 99, q: "Theo quan điểm Triết học Mác - Lênin, muốn nắm được bản chất, khuynh hướng phát triển của đối tượng nghiên cứu cần phải:", opts: ["Phải xét sự vật trong sự phát triển, trong sự tự vận động, trong sự biến đổi của nó.", "Phải xem xét sự vật một cách phiến diện.", "Nguyên tắc chủ quan.", "Nguyên tắc nghiên cứu một chiều."], ans: 0 },
+      { id: 100, q: "Những cặp phạm trù nào là cơ sở phương pháp luận của các phương pháp phân tích và tổng hợp; diễn dịch và quy nạp; khái quát hóa và trừu tượng hóa để nhận thức được toàn bộ các mối liên hệ theo hệ thống?", opts: ["Cái riêng và cái chung; tất nhiên và ngẫu nhiên; bản chất và hiện tượng.", "Nguyên nhân và kết quả; bản chất và hiện tượng.", "Khả năng và hiện thực; tất nhiên và ngẫu nhiên.", "Nguyên nhân và kết quả; khả năng và hiện thực; nội dung và hình thức."], ans: 0 },
+      { id: 101, q: "Những cặp phạm trù nào là cơ sở phương pháp luận chỉ ra các mối liên hệ và sự phát triển của các sự vật, hiện tượng như những quá trình tự nhiên?", opts: ["Cái riêng, cái chung; tất nhiên và ngẫu nhiên.", "Nội dung và hình thức; bản chất và hiện tượng.", "Nguyên nhân và kết quả; khả năng và hiện thực.", "Cái đơn nhất, cái chung; bản chất và hiện tượng."], ans: 2 },
+      { id: 102, q: "Trong phép biện chứng duy vật, phạm trù nào dùng để chỉ một sự vật, một hiện tượng nhất định?", opts: ["Cái chung.", "Cái đơn nhất.", "Cái riêng.", "Cái tất nhiên."], ans: 2 },
+      { id: 103, q: "Theo quan điểm Triết học Mác - Lênin, phạm trù cái chung là", opts: ["phạm trù triết học chỉ một thuật ngữ do con người khái quát.", "phạm trù triết học dùng để chỉ mối liên hệ giữa một sự vật này với các sự vật hiện tượng riêng lẻ khác.", "phạm trù triết học dùng để chỉ những mặt, những thuộc tính không những có ở một sự vật, hiện tượng nào đó, mà còn lặp lại trong nhiều sự vật, hiện tượng khác.", "phạm trù triết học chỉ một thuộc tính căn bản của các sự vật, hiện tượng."], ans: 2 },
+      { id: 104, q: "Trong phép biện chứng duy vật, phạm trù nào dùng để chỉ các mặt, các đặc điểm chỉ vốn có ở một sự vật, hiện tượng nào đó mà không lặp lại ở sự vật, hiện tượng nào khác?", opts: ["Cái riêng.", "Cái chung.", "Cái đơn nhất.", "Cái cụ thể."], ans: 2 },
+      { id: 105, q: "Nhà triết học duy danh nào cho rằng, cái riêng tồn tại như đối tượng vật chất cảm tính?", opts: ["Berkeley.", "Democritos.", "Occam.", "Hegel."], ans: 2 },
+      { id: 106, q: "Nhà triết học duy danh nào coi cảm giác là hình thức tồn tại của cái riêng?", opts: ["Hegel.", "Democritos.", "Berkeley.", "Anaximander."], ans: 2 },
+      { id: 107, q: "Theo quan điểm Triết học Mác - Lênin, trong điều kiện nào thì cái chung có thể chuyển thành cái đơn nhất?", opts: ["Khi cái chung phù hợp với sự vận động của sự vật, hiện tượng.", "Khi cái chung là cái toàn bộ, sâu sắc hơn cái đơn nhất.", "Khi cái chung không phù hợp với sự vận động và phát triển của sự vật, hiện tượng.", "Khi cái chung đồng nhất với các sự vật khác."], ans: 2 },
+      { id: 108, q: "Một trong những ý nghĩa phương pháp luận được rút ra từ việc nghiên cứu cặp phạm trù cái riêng và cái chung là gì?", opts: ["Trong hoạt động nhận thức muốn nắm bắt được cái riêng thì cần xuất phát từ cái đơn nhất.", "Trong hoạt động nhận thức muốn nắm được cái đơn nhất thì phải xuất phát từ cái chung.", "Trong hoạt động thực tiễn có thể và cần phải tạo điều kiện để cái đơn nhất có lợi cho con người trở thành cái chung và cái chung bất lợi trở thành cái đơn nhất.", "Trong hoạt động thực tiễn cần phải tạo điều kiện để cái riêng có lợi cho con người trở thành cái chung và cái riêng bất lợi trở thành cái đơn nhất."], ans: 2 },
+      { id: 109, q: "Theo Triết học Mác - Lênin, phạm trù nguyên nhân là", opts: ["dùng để chỉ những sự vật, hiện tượng không gây nên một sự biến đổi nhất định.", "dùng để chỉ quy trình có trước về mặt thời gian so với một biến cố nào đó.", "dùng để chỉ sự tương tác lẫn nhau giữa các mặt trong một sự vật, hiện tượng hoặc giữa các sự vật, hiện tượng với nhau gây nên những biến đổi nhất định.", "những biến đổi xuất hiện do sự tác động giữa các mặt, các yếu tố trong một sự vật, hiện tượng, hoặc giữa các sự vật, hiện tượng gây nên."], ans: 2 },
+      { id: 110, q: "Trong phép biện chứng duy vật, phạm trù nào dùng để chỉ những biến đổi xuất hiện do sự tương tác giữa các yếu tố mang tính nguyên nhân gây nên?", opts: ["Phạm trù nguyên nhân.", "Phạm trù tất nhiên.", "Phạm trù kết quả.", "Phạm trù cái chung."], ans: 2 },
+      { id: 111, q: "Một trong những nguyên tắc xây dựng lý luận nhận thức của chủ nghĩa duy vật biện chứng là", opts: ["thừa nhận sự vật khách quan tồn tại bên ngoài và phụ thuộc vào ý thức con người.", "thừa nhận sự vật khách quan tồn tại bên trong ý thức con người.", "thừa nhận sự vật khách quan tồn tại bên ngoài và độc lập với ý thức con người.", "Bao gồm tất cả các đáp án."], ans: 2 },
+      { id: 112, q: "Một trong những nguyên tắc xây dựng lý luận nhận thức của chủ nghĩa duy vật biện chứng là", opts: ["cảm giác, tri giác, ý thức nói chung là hình ảnh của linh hồn vũ trụ.", "cảm giác, tri giác, ý thức nói chung là hình ảnh của tinh thần thế giới.", "cảm giác, tri giác, ý thức nói chung là hình ảnh của thế giới khách quan.", "Tất cả các đáp án đều đúng."], ans: 2 },
+      { id: 113, q: "Một trong những nguyên tắc xây dựng lý luận nhận thức của chủ nghĩa duy vật biện chứng là gì?", opts: ["Chân lý là tiêu chuẩn để kiểm tra hình ảnh đúng, hình ảnh sai của cảm giác, ý thức nói chung.", "Tinh thần tuyệt đối là tiêu chuẩn để kiểm tra hình ảnh đúng, hình ảnh sai của ý thức nói chung.", "Thực tiễn là tiêu chuẩn để kiểm tra hình ảnh đúng, hình ảnh sai của cảm giác, ý thức nói chung.", "Tất cả các đáp án đều sai."], ans: 2 },
+      { id: 114, q: "Theo Triết học Mác - Lênin, nguồn gốc “duy nhất và cuối cùng” của nhận thức là", opts: ["linh hồn vũ trụ.", "lý tính thế giới.", "thế giới vật chất.", "ý niệm."], ans: 2 },
+      { id: 115, q: "Theo Triết học Mác - Lênin, nhận thức là", opts: ["sự tiến gần mãi mãi và vô tận của tư duy đến chủ thể.", "sự tiến gần của tư duy đến tư duy.", "sự tiến gần mãi mãi và vô tận của tư duy đến khách thể.", "sự tiến gần của khách thể đến tư duy."], ans: 2 },
+      { id: 116, q: "Theo Triết học Mác - Lênin, nhận thức là", opts: ["quá trình tác động giữa chủ thể và chủ thể không thông qua hoạt động thực tiễn của con người.", "quá trình tác động giữa khách thể và khách thể thông qua hoạt động thực tiễn của con người.", "quá trình tác động biện chứng giữa chủ thể và khách thể thông qua hoạt động thực tiễn của con người.", "Tất cả các đáp án đều sai."], ans: 2 },
+      { id: 117, q: "Theo Triết học Mác - Lênin, phạm trù nào dùng để chỉ toàn bộ những hoạt động vật chất - cảm tính, có tính lịch sử - xã hội của con người nhằm cải tạo tự nhiên và xã hội phục vụ nhân loại tiến bộ?", opts: ["Nhận thức.", "Thực tế.", "Ý thức.", "Thực tiễn."], ans: 3 },
+      { id: 118, q: "Điền vào chỗ trống: “Thực tiễn là toàn bộ những hoạt động ....., có tính lịch sử - xã hội của con người nhằm cải tạo tự nhiên và xã hội phục vụ nhân loại tiến bộ”.", opts: ["Tinh thần - cảm tính.", "Vật chất - lý tính.", "Vật chất - tinh thần.", "Vật chất - cảm tính."], ans: 3 },
+      { id: 119, q: "Trong các hình thức cơ bản của thực tiễn, hình thức nào đóng vai trò quan trọng nhất, quyết định các hình thức còn lại?", opts: ["Hoạt động chính trị.", "Hoạt động thực nghiệm khoa học.", "Hoạt động xã hội.", "Hoạt động sản xuất vật chất."], ans: 3 },
+      { id: 120, q: "Theo Triết học Mác - Lênin, tiêu chuẩn khách quan duy nhất để kiểm tra chân lý là", opts: ["nhận thức.", "tri thức đúng.", "tri thức phù hợp với hiện thực khách quan.", "thực tiễn."], ans: 3 },
+      { id: 121, q: "Từ vai trò của thực tiễn đối với nhận thức đòi hỏi chúng ta cần phải quán triệt quan điểm nào trong nhận thức và hoạt động?", opts: ["Quan điểm thực tế.", "Quan điểm thực tại.", "Quan điểm nhận thức.", "Quan điểm thực tiễn."], ans: 3 },
+      { id: 122, q: "Theo V.I.Lênin, con đường biện chứng của quá trình nhận thức chân lý là", opts: ["từ trực quan sinh động đến tư duy trừu tượng và từ tư duy trừu tượng đến trực quan sinh động.", "từ trực quan sinh động đến tư duy trừu tượng và từ tư duy trừu tượng đến nhận thức lý tính.", "từ trực quan sinh động đến nhận thức cảm tính và từ nhận thức cảm tính đến thực tiễn.", "từ trực quan sinh động đến tư duy trừu tượng và từ tư duy trừu tượng đến thực tiễn."], ans: 0 },
+      { id: 123, q: "Theo Triết học Mác - Lênin, cảm giác, tri giác và biểu tượng là các hình thức của giai đoạn nhận thức nào?", opts: ["Nhận thức lý tính.", "Tư duy trừu tượng.", "Nhận thức lý luận.", "Nhận thức cảm tính."], ans: 3 },
+      { id: 124, q: "Hình thức nhận thức nào cần có sự tác động trực tiếp của khách thể lên các giác quan của con người?", opts: ["Biểu tượng.", "Phán đoán.", "Suy lý.", "Cảm giác."], ans: 3 },
+      { id: 125, q: "Theo Triết học Mác - Lênin, biểu tượng là hình thức của giai đoạn nhận thức nào?", opts: ["Nhận thức lý tính.", "Tư duy trừu tượng.", "Nhận thức lý luận.", "Nhận thức cảm tính."], ans: 3 },
+      { id: 126, q: "Theo Triết học Mác - Lênin, trong các hình thức của nhận thức cảm tính, hình thức nào là hình ảnh sự vật được tái hiện trong óc, khi sự vật không trực tiếp tác động vào giác quan của con người?", opts: ["Cảm giác.", "Tri giác.", "Khái niệm.", "Biểu tượng."], ans: 3 },
+      { id: 127, q: "Theo Triết học Mác - Lênin, nhận thức lý tính có những hình thức nào?", opts: ["Cảm giác, tri giác, biểu tượng.", "Tự ý thức, tiềm thức, vô thức.", "Tri thức, tình cảm, ý chí.", "Khái niệm, phán đoán, suy lý."], ans: 3 },
+      { id: 128, q: "Theo Triết học Mác - Lênin, khái niệm là hình thức cơ bản của giai đoạn nhận thức nào?", opts: ["Nhận thức cảm tính.", "Trực quan sinh động.", "Trực quan trừu tượng.", "Nhận thức lý tính."], ans: 3 },
+      { id: 129, q: "Theo Triết học Mác - Lênin, phán đoán là hình thức của giai đoạn nhận thức nào?", opts: ["Nhận thức cảm tính.", "Nhận thức thông thường.", "Trực quan sinh động.", "Nhận thức lý tính."], ans: 3 },
+      { id: 130, q: "Theo Triết học Mác - Lênin, có những loại phán đoán cơ bản nào?", opts: ["Phán đoán đơn nhất.", "Phán đoán đặc thù.", "Phán đoán phổ biến.", "Bao gồm tất cả các đáp án."], ans: 3 },
+      { id: 131, q: "Theo Triết học Mác - Lênin, khái niệm nào dùng để chỉ hoạt động không ngừng sáng tạo ra các giá trị vật chất và tinh thần nhằm mục đích thỏa mãn nhu cầu tồn tại và phát triển của con người?", opts: ["Sản xuất.", "Sản xuất vật chất.", "Sản xuất tinh thần.", "Sản xuất ra bản thân con người."], ans: 0 },
+      { id: 132, q: "Theo Triết học Mác - Lênin, sự sản xuất xã hội bao gồm những phương diện nào?", opts: ["Sản xuất vật chất, sản xuất tinh thần và sản xuất ra bản thân con người.", "Sản xuất văn hóa, sản xuất tinh thần và sản xuất ra bản thân con người.", "Sản xuất văn hóa, sản xuất nghệ thuật và sản xuất ra bản thân con người.", "Sản xuất tư liệu tiêu dùng, sản xuất tư liệu sản xuất và sản xuất ra sức lao động."], ans: 0 },
+      { id: 133, q: "Điền vào chỗ trống để hoàn thiện khái niệm sau: “... là quá trình mà trong đó con người sử dụng công cụ lao động tác động trực tiếp hoặc gián tiếp vào tự nhiên, cải biến các dạng vật chất của giới tự nhiên để tạo ra của cải xã hội nhằm thỏa mãn nhu cầu tồn tại và phát triển của con người”.", opts: ["Sản xuất vật chất.", "Sản xuất tinh thần.", "Sản xuất ra bản thân con người.", "Sản xuất ra sức lao động."], ans: 0 },
+      { id: 134, q: "Điền từ vào chỗ trống để hoàn thiện khẳng định sau của Ph.Ăngghen: Trên một ý nghĩa cao nhất, “lao động đã ... ra bản thân con người”.", opts: ["sáng tạo.", "sản xuất.", "chế tạo.", "sáng chế."], ans: 1 },
+      { id: 135, q: "Theo Triết học Mác - Lênin, khái niệm phương thức sản xuất dùng để chỉ", opts: ["cách thức con người tiến hành quá trình sản xuất vật chất ở những giai đoạn lịch sử nhất định của xã hội loài người.", "cách thức con người tiến hành sản xuất ý thức ở những giai đoạn lịch sử nhất định của xã hội.", "tổng hợp các quan hệ kinh tế - vật chất giữa người với người trong quá trình sản xuất vật chất.", "điều kiện vật chất cần thiết để tổ chức sản xuất, bao gồm tư liệu lao động và đối tượng lao động."], ans: 0 },
+      { id: 136, q: "Theo Triết học Mác - Lênin, phương thức sản xuất bao gồm:", opts: ["Lực lượng sản xuất và kiến trúc thượng tầng.", "Lực lượng sản xuất và quan hệ sản xuất.", "Quan hệ sản xuất và cơ sở hạ tầng.", "Cơ sở hạ tầng và kiến trúc thượng tầng."], ans: 1 },
+      { id: 137, q: "Cấu trúc của lực lượng sản xuất được xem xét trên những mặt nào?", opts: ["Kinh tế - xã hội và văn hóa - tư tưởng.", "Kinh tế - kỹ thuật và kinh tế - xã hội.", "Kinh tế - kỹ thuật và tư liệu sản xuất.", "Kinh tế - xã hội và người lao động."], ans: 1 },
+      { id: 138, q: "Theo Triết học Mác - Lênin, khái niệm nào dùng để chỉ con người có tri thức, kinh nghiệm, kỹ năng lao động và năng lực sáng tạo nhất định trong quá trình sản xuất của xã hội?", opts: ["Người tiêu dùng.", "Người lao động.", "Chủ thể trung gian.", "Bao gồm tất cả các đáp án."], ans: 1 },
+      { id: 139, q: "Theo Triết học Mác - Lênin, tư liệu sản xuất bao gồm:", opts: ["tư liệu lao động và người quản lý.", "tư liệu lao động và đối tượng lao động.", "tư liệu lao động và người lao động.", "tư liệu lao động và người tổ chức."], ans: 1 },
+      { id: 140, q: "Những phương tiện vật chất mà con người trực tiếp sử dụng để tác động vào đối tượng lao động nhằm biến đổi chúng, tạo ra của cải vật chất phục vụ nhu cầu của con người và xã hội được gọi là", opts: ["người quản lý.", "công cụ lao động.", "đối tượng lao động.", "người lao động."], ans: 1 },
+      { id: 141, q: "Theo Triết học Mác - Lênin, yếu tố động nhất, cách mạng nhất trong lực lượng sản xuất là", opts: ["công cụ quản lý.", "công cụ lao động.", "đối tượng lao động.", "phương tiện lao động."], ans: 1 },
+      { id: 142, q: "Điền vào chỗ trống để hoàn thiện khẳng định sau của C.Mác: “Những thời đại kinh tế khác nhau không phải ở chỗ chúng sản xuất ra cái gì mà là ở chỗ chúng sản xuất bằng cách nào, với những .... nào”.", opts: ["đối tượng lao động.", "người lao động.", "tư liệu lao động.", "công cụ quản lý."], ans: 2 },
+      { id: 143, q: "Theo Triết học Mác - Lênin, quan hệ sản xuất là", opts: ["tổng hợp các quan hệ kinh tế - tinh thần giữa người với người trong quá trình sản xuất tinh thần.", "tổng hợp các quan hệ kinh tế - tư tưởng giữa người với tự nhiên trong quá trình sản xuất xã hội.", "tổng hợp các quan hệ kinh tế - vật chất giữa người với người trong quá trình sản xuất vật chất.", "tổng hợp các quan hệ kinh tế - văn hóa giữa người với tự nhiên trong quá trình sản xuất ra bản thân con người."], ans: 2 },
+      { id: 144, q: "Trong quan hệ sản xuất, quan hệ nào giữ vai trò quyết định?", opts: ["Quan hệ trong tổ chức quản lý và trao đổi hoạt động với nhau.", "Quan hệ về phân phối sản phẩm lao động.", "Quan hệ sở hữu về tư liệu sản xuất.", "Bao gồm tất cả các đáp án."], ans: 2 },
+      { id: 145, q: "Trong các quan hệ dưới đây, quan hệ nào không phải là một trong ba mặt cơ bản của quan hệ sản xuất?", opts: ["Quan hệ sở hữu về tư liệu sản xuất.", "Quan hệ trong tổ chức quản lý và trao đổi hoạt động với nhau.", "Quan hệ chính trị - xã hội.", "Quan hệ về phân phối sản phẩm lao động."], ans: 2 },
+      { id: 146, q: "Cơ sở khách quan quy định sự vận động, phát triển không ngừng của lực lượng sản xuất là", opts: ["do biện chứng giữa sản xuất và nhu cầu con người.", "do tính năng động và cách mạng của sự phát triển công cụ lao động.", "do vai trò của người lao động là chủ thể sáng tạo, là lực lượng sản xuất hàng đầu; do tính kế thừa khách quan của sự phát triển lực lượng sản xuất trong tiến trình lịch sử.", "Bao gồm tất cả các đáp án."], ans: 3 },
+      { id: 147, q: "Lịch sử xã hội loài người là lịch sử kế tiếp nhau của các phương thức sản xuất do", opts: ["sự tác động biện chứng giữa lực lượng sản xuất với tư liệu sản xuất.", "sự tác động biện chứng giữa quan hệ sản xuất với quan hệ tổ chức quản lý.", "sự tác động biện chứng giữa lực lượng sản xuất với quan hệ sản xuất.", "sự tác động biện chứng giữa quan hệ sản xuất với quan hệ sở hữu."], ans: 2 },
+      { id: 148, q: "Trong thực tiễn, muốn phát triển kinh tế phải bắt đầu từ", opts: ["phát triển tổ chức quản lý sản xuất.", "phát triển kiến trúc thượng tầng.", "phát triển lực lượng sản xuất.", "phát triển quan hệ sản xuất."], ans: 2 },
+      { id: 149, q: "Theo Triết học Mác - Lênin, cơ sở hạ tầng là", opts: ["toàn bộ những lực lượng sản xuất của một xã hội trong sự vận động hiện thực của chúng hợp thành cơ sở hạ tầng của xã hội đó.", "toàn bộ những tư liệu sản xuất của một xã hội trong sự vận động hiện thực của chúng hợp thành cơ sở hạ tầng của xã hội đó.", "toàn bộ những quan hệ sản xuất của một xã hội trong sự vận động hiện thực của chúng hợp thành cơ cấu kinh tế của xã hội đó.", "Tất cả các đáp án đều đúng."], ans: 2 },
+      { id: 150, q: "Cấu trúc của cơ sở hạ tầng bao gồm", opts: ["quan hệ sản xuất thống trị.", "quan hệ sản xuất tàn dư.", "quan hệ sản xuất mầm mống.", "Bao gồm tất cả các đáp án."], ans: 3 },
+      { id: 151, q: "Theo Triết học Mác - Lênin, kiến trúc thượng tầng là", opts: ["toàn bộ những quan điểm, tư tưởng xã hội với những thiết chế xã hội tương ứng cùng những quan hệ nội tại của thượng tầng hình thành trên một cơ sở hạ tầng nhất định.", "toàn bộ những quan hệ sản xuất của một xã hội với những thiết chế xã hội tương ứng cùng những quan hệ nội tại của thượng tầng hình thành trên một kiến trúc thượng tầng nhất định.", "toàn bộ những thiết chế xã hội tương ứng cùng những quan hệ nội tại của thượng tầng hình thành trên một kiến trúc thượng tầng nhất định.", "Bao gồm tất cả các đáp án."], ans: 0 },
+      { id: 152, q: "Mối quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng là", opts: ["cơ sở hạ tầng quyết định kiến trúc thượng tầng; kiến trúc thượng tầng tác động trở lại cơ sở hạ tầng.", "kiến trúc thượng tầng quyết định cơ sở hạ tầng; cơ sở hạ tầng tác động trở lại kiến trúc thượng tầng.", "cơ sở hạ tầng quyết định kiến trúc thượng tầng; kiến trúc thượng tầng quyết định cơ sở hạ tầng.", "Tất cả các đáp án đều đúng."], ans: 0 },
+      { id: 153, q: "Điền vào chỗ trống để hoàn thiện khẳng định sau của Ph.Ăngghen: “..., đến lượt mình, nó tác động trở lại đến cơ sở hạ tầng kinh tế và có thể biến đổi cơ sở hạ tầng ấy trong những giới hạn nhất định”.", opts: ["quan điểm tư tưởng.", "thiết chế xã hội.", "cơ sở hạ tầng.", "kiến trúc thượng tầng."], ans: 3 },
+      { id: 154, q: "Điền từ vào chỗ trống để hoàn thiện khẳng định sau của Ph.Ăngghen: “Bạo lực (tức là quyền lực nhà nước) - cũng là một sức mạnh .....”.", opts: ["kinh tế.", "chính trị.", "văn hóa.", "tư tưởng."], ans: 1 },
+      { id: 155, q: "Điền vào chỗ trống để hoàn thiện nhận định sau của Ph.Ăngghen: “Sự phát triển của chính trị, pháp luật, triết học, tôn giáo, văn học, nghệ thuật... đều dựa trên cơ sở sự phát triển kinh tế. Nhưng tất cả chúng cũng có ảnh hưởng lẫn nhau và ảnh hưởng đến...”.", opts: ["cơ sở kinh tế.", "cơ sở văn hóa.", "cơ sở giáo dục.", "cơ sở văn hóa và giáo dục."], ans: 0 },
+      { id: 156, q: "Cơ sở lý luận, phương pháp luận khoa học để các đảng cộng sản và giai cấp công nhân trên thế giới xác định đường lối chiến lược, sách lược trong cuộc đấu tranh thực hiện thắng lợi sứ mệnh lịch sử của mình là", opts: ["lý luận về giai cấp và đấu tranh giai cấp của chủ nghĩa Mác - Lênin.", "thực tiễn về giai cấp và đấu tranh giai cấp tại nước Nga.", "thực tiễn về giai cấp và đấu tranh giai cấp tại Việt Nam.", "Bao gồm tất cả các đáp án."], ans: 0 },
+      { id: 157, q: "Theo Triết học Mác - Lênin, các nhà triết học và xã hội học tư sản khi bàn về giai cấp họ tránh đụng đến vấn đề cơ bản nào?", opts: ["Vấn đề sở hữu tư liệu sản xuất chủ yếu của xã hội.", "Vấn đề thừa nhận sự tồn tại thực tế của các giai cấp.", "Vấn đề xem giai cấp là tập hợp những người có cùng một chức năng xã hội, cùng một lối sống hoặc mức sống, cùng một địa vị và uy tín xã hội...", "Bao gồm tất cả các đáp án."], ans: 0 },
+      { id: 158, q: "Theo Triết học Mác - Lênin, mục đích của các nhà triết học và xã hội học tư sản tránh đụng đến vấn đề sở hữu tư liệu sản xuất chủ yếu của xã hội là để", opts: ["làm mờ sự khác biệt giai cấp và đối kháng giai cấp.", "làm mờ sự khác biệt tầng lớp trí thức và các tầng lớp khác.", "làm rõ sự khác biệt giai cấp và đối kháng giai cấp.", "Bao gồm tất cả các đáp án."], ans: 0 },
+      { id: 159, q: "C.Mác đi tìm cái gốc của cơ cấu xã hội, cơ cấu giai cấp từ lĩnh vực nào?", opts: ["Kinh tế.", "Chính trị.", "Văn hóa.", "Tư tưởng."], ans: 0 },
+      { id: 160, q: "Theo Triết học Mác - Lênin, giai cấp xuất hiện đầu tiên trong xã hội nào?", opts: ["Xã hội chiếm hữu nô lệ.", "Xã hội cộng sản nguyên thủy.", "Xã hội phong kiến.", "Xã hội tư bản chủ nghĩa."], ans: 1 },
+      { id: 161, q: "Theo C.Mác, biểu hiện về mặt xã hội của những quan hệ sản xuất chính là", opts: ["quan hệ sở hữu về tư liệu sản xuất.", "quan hệ giai cấp.", "quan hệ về tổ chức và quản lý sản xuất.", "quan hệ về phân phối sản phẩm lao động."], ans: 1 },
+      { id: 162, q: "V.I. Lênin đưa ra định nghĩa giai cấp trong tác phẩm nào?", opts: ["Hệ tư tưởng Đức.", "Nhà nước và cách mạng.", "Sáng kiến vĩ đại.", "Bút ký triết học."], ans: 2 },
+      { id: 163, q: "Theo Triết học Mác - Lênin, một trong những đặc trưng cơ bản của giai cấp là", opts: ["những tập đoàn người có địa vị kinh tế - xã hội giống nhau.", "những tập đoàn người có cùng một chức năng xã hội.", "những tập đoàn người có cùng một lối sống hoặc mức sống.", "những tập đoàn người có địa vị kinh tế - xã hội khác nhau."], ans: 3 },
+      { id: 164, q: "Cơ sở hiện thực đưa tới sự ra đời của các giai cấp là:", opts: ["phương thức sản xuất xã hội.", "kiến trúc thượng tầng.", "quan điểm tư tưởng xã hội.", "thiết chế xã hội."], ans: 0 },
+      { id: 165, q: "Trong lịch sử xã hội loài người, các phương thức sản xuất chứa đựng những điều kiện vật chất cho sự tồn tại các giai cấp đối kháng là", opts: ["phương thức sản xuất cộng sản nguyên thủy, phương thức sản xuất phong kiến, phương thức sản xuất tư bản chủ nghĩa.", "phương thức sản xuất chiếm hữu nô lệ, phương thức sản xuất phong kiến, phương thức sản xuất tư bản chủ nghĩa.", "phương thức sản xuất cộng sản nguyên thủy, phương thức sản xuất chiếm hữu nô lệ, phương thức sản xuất tư bản chủ nghĩa.", "phương thức sản xuất chiếm hữu nô lệ, phương thức sản xuất phong kiến, phương thức sản xuất xã hội chủ nghĩa."], ans: 1 },
+      { id: 166, q: "Dấu hiệu chủ yếu quy định địa vị kinh tế - xã hội của các giai cấp là", opts: ["các mối quan hệ chính trị - xã hội.", "các mối quan hệ văn hóa - tư tưởng.", "các mối quan hệ kinh tế - vật chất.", "các mối quan hệ chính trị - văn hóa."], ans: 2 },
+      { id: 167, q: "Trong xã hội, quan hệ giữa các tập đoàn người trong sản xuất, thường được nhà nước của giai cấp thống trị thể chế hóa thành luật pháp, đặc biệt là quan hệ nào?", opts: ["Quan hệ tổ chức.", "Quan hệ quản lý.", "Quan hệ phân phối.", "Quan hệ sở hữu."], ans: 3 },
+      { id: 168, q: "Theo Triết học Mác - Lênin, thực chất của quan hệ giai cấp là", opts: ["quan hệ giữa bóc lột và bị bóc lột.", "quan hệ giữa tư sản và nhà tư bản.", "quan hệ giữa công nhân và vô sản.", "Tất cả các đáp án đều đúng."], ans: 0 },
+      { id: 169, q: "Theo Triết học Mác - Lênin, nguyên nhân căn bản của mọi xung đột trong xã hội có giai cấp là", opts: ["sự đối lập về văn hóa giữa các giai cấp.", "sự đối lập về lợi ích cơ bản giữa các giai cấp.", "sự đối lập về trình độ giữa các giai cấp.", "sự đối lập về tư tưởng giữa các giai cấp."], ans: 1 },
+      { id: 170, q: "Theo Triết học Mác - Lênin, giai cấp là một phạm trù kinh tế - xã hội có tính", opts: ["vĩnh viễn.", "ngẫu nhiên.", "lịch sử.", "Bao gồm tất cả các đáp án."], ans: 2 },
+      { id: 171, q: "Xét đến cùng, sự xuất hiện và tồn tại của giai cấp là do", opts: ["nguyên nhân chính trị.", "nguyên nhân văn hóa.", "nguyên nhân kinh tế.", "nguyên nhân tư tưởng."], ans: 2 },
+      { id: 172, q: "Nguyên nhân sâu xa của sự xuất hiện giai cấp là", opts: ["sự phát triển của quan hệ sản xuất làm cho năng suất lao động tăng lên, xuất hiện “của dư”.", "sự chênh lệch về trình độ giữa các tập đoàn người.", "sự chênh lệch về thu nhập giữa các tập đoàn người.", "sự phát triển của lực lượng sản xuất làm cho năng suất lao động tăng lên, xuất hiện “của dư”."], ans: 3 },
+      { id: 173, q: "Nguyên nhân trực tiếp của sự ra đời giai cấp là", opts: ["xã hội xuất hiện chế độ tư hữu về tư liệu sản xuất.", "xã hội xuất hiện chế độ công hữu về tư liệu sản xuất.", "xã hội xuất hiện chế độ sở hữu xã hội về tư liệu sản xuất.", "Tất cả các đáp án đều đúng."], ans: 0 },
+      { id: 174, q: "Theo Triết học Mác - Lênin, kết cấu xã hội - giai cấp là", opts: ["tổng thể các giai cấp và mối quan hệ giữa các giai cấp, tồn tại trong một giai đoạn lịch sử nhất định.", "tổng cộng các giai cấp tồn tại trong một giai đoạn lịch sử nhất định.", "tổng cộng các tầng lớp tồn tại trong một giai đoạn lịch sử nhất định.", "tổng thể các giai cấp và mối quan hệ giữa các giai cấp, tồn tại trong xã hội cộng sản nguyên thủy."], ans: 0 },
+      { id: 175, q: "Theo Triết học Mác - Lênin, giai cấp cơ bản là", opts: ["giai cấp gắn với phương thức sản xuất thống trị.", "giai cấp gắn với phương thức sản xuất tàn dư.", "giai cấp gắn với phương thức sản xuất tàn dư, hoặc mầm mống.", "giai cấp gắn với phương thức sản xuất mầm mống."], ans: 0 },
+      { id: 176, q: "Theo Triết học Mác - Lênin, giai cấp không cơ bản là", opts: ["giai cấp gắn với phương thức sản xuất tàn dư, hoặc mầm mống.", "giai cấp gắn với phương thức sản xuất tàn dư và phương thức sản xuất thống trị.", "giai cấp gắn với phương thức sản xuất thống trị.", "giai cấp gắn với phương thức sản xuất bị trị."], ans: 0 },
+      { id: 177, q: "Điền vào chỗ trống để hoàn thiện quan điểm của V.I.Lênin: “Đấu tranh giai cấp là đấu tranh của bộ phận nhân dân này chống một bộ phận khác, cuộc đấu tranh của... bị tước hết quyền, bị áp bức và lao động, chống bọn có đặc quyền đặc lợi, bọn áp bức và bọn ăn bám, cuộc đấu tranh của những người công nhân làm thuê hay những người vô sản chống những người hữu sản hay giai cấp tư sản”.", opts: ["Quần chúng.", "Giai cấp cầm quyền.", "Giai cấp tư sản.", "Những người hữu sản."], ans: 0 },
+      { id: 178, q: "Theo Triết học Mác - Lênin, vì sao đấu tranh giai cấp là tất yếu?", opts: ["Sự đối lập về lợi ích căn bản không thể điều hòa được giữa các giai cấp.", "Sự đối lập về lợi ích không căn bản có thể điều hòa được giữa các giai cấp.", "Sự khác biệt về tư tưởng giữa các giai cấp.", "Sự khác biệt về trình độ nhận thức giữa các giai cấp."], ans: 0 },
+      { id: 179, q: "Theo Triết học Mác - Lênin, thực chất của đấu tranh giai cấp là", opts: ["cuộc đấu tranh của quần chúng lao động bị áp bức, bóc lột chống lại giai cấp áp bức, bóc lột.", "cuộc đấu tranh của quần chúng lao động bị áp bức, bóc lột chống lại giai cấp bị trị.", "cuộc đấu tranh của những người công nhân làm thuê chống lại những người vô sản.", "cuộc đấu tranh của những người có đặc quyền đặc lợi, ăn bám chống lại giai cấp áp bức, bóc lột."], ans: 0 },
+      { id: 180, q: "Theo Triết học Mác - Lênin, liên minh giai cấp là", opts: ["sự liên kết giữa những giai cấp này để chống lại những giai cấp khác.", "sự đối lập về lợi ích căn bản không thể điều hòa được giữa các giai cấp.", "cuộc đấu tranh của quần chúng lao động bị áp bức, bóc lột chống lại giai cấp áp bức, bóc lột.", "tổng thể các giai cấp, tầng lớp tồn tại trong một giai đoạn lịch sử nhất định."], ans: 0 },
+      { id: 181, q: "Theo Triết học Mác - Lênin, cơ sở của liên minh giai cấp là", opts: ["sự đối lập về lợi ích cơ bản.", "sự thống nhất về tộc người.", "sự thống nhất về tôn giáo.", "sự thống nhất về lợi ích cơ bản."], ans: 3 },
+      { id: 182, q: "Theo Triết học Mác - Lênin, trong xã hội có giai cấp, vai trò của đấu tranh giai cấp là", opts: ["động lực sâu xa của sự phát triển xã hội.", "động lực duy nhất của sự phát triển xã hội.", "động lực sâu xa và động lực duy nhất của sự phát triển xã hội.", "động lực phát triển của xã hội."], ans: 0 },
+      { id: 183, q: "Theo C.Mác và Ph.Ăngghen, ba hình thức đấu tranh cơ bản của giai cấp vô sản khi chưa có chính quyền là", opts: ["đấu tranh kinh tế, đấu tranh xã hội và đấu tranh văn hóa.", "đấu tranh xã hội, đấu tranh chính trị và đấu tranh nghị trường.", "đấu tranh trực tiếp, đấu tranh gián tiếp và đấu tranh kinh tế.", "đấu tranh kinh tế, đấu tranh chính trị và đấu tranh tư tưởng."], ans: 3 },
+      { id: 184, q: "Theo C.Mác và Ph.Ăngghen, hình thức đấu tranh cao nhất của giai cấp vô sản khi chưa có chính quyền là:", opts: ["đấu tranh kinh tế.", "đấu tranh xã hội.", "đấu tranh văn hóa.", "đấu tranh chính trị."], ans: 3 },
+      { id: 185, q: "Theo Triết học Mác - Lênin, mục đích đấu tranh tư tưởng của giai cấp vô sản khi chưa có chính quyền là", opts: ["đập tan kinh tế của giai cấp tư sản.", "xây dựng hệ tư tưởng của giai cấp tư sản.", "xây dựng hệ tư tưởng của giai cấp địa chủ.", "đập tan hệ tư tưởng của giai cấp tư sản."], ans: 3 },
+      { id: 186, q: "Hai nhiệm vụ chiến lược của giai cấp vô sản trong thời kỳ quá độ lên chủ nghĩa xã hội là", opts: ["bảo vệ vững chắc thành quả cách mạng.", "cải tạo xã hội cũ và xây dựng thành công xã hội mới.", "bảo vệ vững chắc xã hội cũ và xây dựng thành công chủ nghĩa xã hội.", "bảo vệ vững chắc thành quả cách mạng và cải tạo xã hội cũ, xây dựng thành công xã hội mới."], ans: 3 },
+      { id: 187, q: "Trong thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam, mục tiêu cuối cùng cuộc đấu tranh giai cấp của giai cấp vô sản là", opts: ["xây dựng thành công chủ nghĩa tư bản.", "xây dựng thành công hình thái kinh tế - xã hội cộng sản chủ nghĩa.", "xây dựng thành công chủ nghĩa xã hội chưa hoàn thành.", "Tất cả các đáp án đều đúng."], ans: 1 },
+      { id: 188, q: "Nội dung của cuộc đấu tranh giai cấp trong thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam hiện nay là", opts: ["thực hiện thắng lợi mục tiêu độc lập dân tộc và chủ nghĩa tư bản, xây dựng một xã hội dân giàu, nước mạnh, dân chủ, công bằng, văn minh.", "thực hiện thắng lợi mục tiêu độc lập dân tộc và chế độ phong kiến, xây dựng một xã hội dân giàu, nước mạnh, dân chủ, công bằng, văn minh.", "thực hiện thắng lợi mục tiêu độc lập dân tộc và chủ nghĩa xã hội, xây dựng một xã hội dân giàu, nước mạnh, dân chủ, công bằng, văn minh.", "Bao gồm tất cả các đáp án."], ans: 2 },
+      { id: 189, q: "Theo Triết học Mác - Lênin, hình thức cộng đồng người là", opts: ["cách thức con người tiến hành quá trình sản xuất vật chất ở những giai đoạn lịch sử nhất định.", "toàn bộ những quan hệ sản xuất của một xã hội trong sự vận động hiện thực của chúng hợp thành cơ cấu kinh tế của xã hội đó.", "cách thức tổ chức xã hội của con người trong những thời kỳ lịch sử xã hội khác nhau.", "tổng hợp các quan hệ kinh tế - vật chất giữa người với người trong quá trình sản xuất vật chất."], ans: 2 },
+      { id: 190, q: "Các hình thức cộng đồng người từ thấp đến cao trong lịch sử phát triển của xã hội loài người cho đến nay là", opts: ["thị tộc, bộ tộc, dân tộc và bộ lạc.", "bộ lạc, thị tộc, bộ tộc và dân tộc.", "thị tộc, bộ lạc, bộ tộc và dân tộc.", "thị tộc, bộ tộc, bộ lạc và dân tộc."], ans: 2 },
+      { id: 191, q: "Hình thức cộng đồng người sớm nhất của loài người là", opts: ["bộ lạc.", "bộ tộc.", "thị tộc.", "dân tộc."], ans: 2 },
+      { id: 192, q: "Hình thức cộng đồng người phát triển từ thị tộc và do sự liên kết của nhiều thị tộc có cùng huyết thống tạo thành là", opts: ["thị tộc.", "bộ tộc.", "bộ lạc.", "dân tộc."], ans: 1 },
+      { id: 193, q: "Hình thức cộng đồng người hình thành khi xã hội có sự phân chia thành giai cấp là", opts: ["thị tộc.", "bộ lạc.", "bộ tộc.", "bào tộc."], ans: 2 },
+      { id: 194, q: "Hình thức cộng đồng người phát triển cao nhất từ trước đến nay là", opts: ["thị tộc.", "bộ lạc.", "dân tộc.", "bộ tộc."], ans: 2 },
+      { id: 195, q: "Yếu tố đặc biệt quan trọng của sự liên kết cộng đồng dân tộc là", opts: ["trình độ học vấn.", "màu da.", "văn hóa.", "địa vị kinh tế - xã hội."], ans: 2 },
+      { id: 196, q: "Giai cấp và dân tộc có mối quan hệ như thế nào?", opts: ["Đấu tranh giải phóng dân tộc là điều kiện, tiền đề cho đấu tranh giải phóng giai cấp.", "Giai cấp quyết định dân tộc.", "Vấn đề dân tộc có ảnh hưởng quan trọng đến vấn đề giai cấp.", "Bao gồm tất cả các đáp án."], ans: 3 },
+      { id: 197, q: "Khái niệm nào dùng để chỉ toàn thể cộng đồng người sống trên Trái đất?", opts: ["Nhân loại.", "Dân tộc.", "Thị tộc.", "Bộ tộc."], ans: 0 },
+      { id: 198, q: "Nhận định “Nhà nước là sản phẩm của một xã hội đã phát triển tới một giai đoạn nhất định” được Ph.Ăngghen thể hiện trong tác phẩm nào?", opts: ["Nguồn gốc của gia đình, của chế độ tư hữu và của nhà nước.", "Hệ tư tưởng Đức.", "Gia đình thần thánh.", "Tuyên ngôn của Đảng Cộng sản."], ans: 0 },
+      { id: 199, q: "Trong xã hội nguyên thủy, xã hội tồn tại theo thể chế nào sau đây?", opts: ["Xã hội tồn tại theo chế độ cộng hòa.", "Xã hội tồn tại theo thể chế quân chủ.", "Xã hội tồn tại theo chế độ lập hiến.", "Xã hội tồn tại theo thể chế tự quản."], ans: 3 },
+      { id: 200, q: "Theo Triết học Mác - Lênin, nhà nước ra đời đáp ứng yêu cầu nào?", opts: ["Duy trì trật tự và thống trị xã hội của giai cấp bị trị.", "Duy trì trật tự và thống trị xã hội của giai cấp không cơ bản.", "Duy trì trật tự và thống trị xã hội của giai cấp thống trị.", "Tất cả các đáp án đều đúng."], ans: 2 },
+      { id: 201, q: "Thuật ngữ triết học “Philosophia – yêu mến sự thông thái” xuất hiện đầu tiên ở quốc gia nào?", opts: ["Hy Lạp.", "La Mã.", "Ai Cập cổ đại.", "Ấn Độ cổ đại."], ans: 0 },
+      { id: 202, q: "Trong thế giới quan tôn giáo, yếu tố nào đóng vai trò chủ yếu?", opts: ["Niềm tin.", "Tri thức.", "Tình cảm.", "Lễ giáo."], ans: 0 },
+      { id: 203, q: "Quan điểm duy vật về mặt thứ nhất trong vấn đề cơ bản của mọi triết học là", opts: ["Vật chất có trước, ý thức có sau, vật chất quyết định ý thức.", "Vật chất và ý thức cùng xuất hiện đồng thời và có tác động qua lại ngang nhau.", "Ý thức có trước, sinh ra và quyết định vật chất.", "Không thể xác định giữa vật chất và ý thức cái nào có trước, cái nào có sau, cái nào quyết định cái nào."], ans: 0 },
+      { id: 204, q: "Nguồn gốc ra đời của chủ nghĩa duy vật là", opts: ["từ thực tiễn và sự phát triển của khoa học.", "từ khi V.I.Lênin đưa ra định nghĩa vật chất.", "từ khi con người phát hiện ra cấu tạo của nguyên tử.", "từ thực tiễn và sự phát triển của tôn giáo trong lịch sử xã hội loài người."], ans: 0 },
+      { id: 205, q: "Nguồn gốc ra đời của chủ nghĩa duy tâm là", opts: ["sự tuyệt đối hóa vai trò của ý thức.", "xem xét phiến diện, tuyệt đối hóa, thần thánh hóa một mặt, một đặc tính nào đó của quá trình nhận thức.", "tuyệt đối hóa vai trò của lao động trí óc và của giai cấp thống trị.", "Bao gồm tất cả đáp án."], ans: 3 },
+      { id: 206, q: "“Tư duy lý luận của mỗi thời đại và ngay trong thời đại chúng ta đều là sản phẩm lịch sử của các thời đại khác nhau và được tiếp thu dưới những hình thức khác nhau”. Hãy xác định phán đoán trên thể hiện phương pháp tư duy nào?", opts: ["Phương pháp tư duy biện chứng.", "Phương pháp tư duy siêu hình.", "Phương pháp tư duy trừu tượng hóa.", "Phương pháp tư duy logic – lịch sử."], ans: 0 },
+      { id: 207, q: "Nhà triết học nào quan niệm “mọi vật đều tồn tại và đồng thời lại không tồn tại, vì mọi vật đang trôi”?", opts: ["Heraclitus.", "Socrate.", "Plato.", "Pitago."], ans: 0 },
+      { id: 208, q: "Nguyên nhân chính dẫn đến những hạn chế của phép biện chứng thời cổ đại là", opts: ["trình độ nhận thức của con người và khoa học tự nhiên chưa phát triển.", "nhận thức đối tượng ở trạng thái cô lập, tĩnh tại, tách rời với đối tượng khác.", "xem sự vận động mang tính chất thần bí.", "xem sự vận động là sự mô tả của con người."], ans: 0 },
+      { id: 209, q: "Theo triết học Mác - Lênin, sai lầm cơ bản của phép biện chứng trong triết học Cổ điển Đức là gì?", opts: ["Xem sự vận động của thế giới là kết quả của sự vận động tinh thần.", "Xem xét biện chứng chỉ là nghệ thuật tranh luận, biện luận và chứng minh.", "Do ảnh hưởng của thế giới quan tôn giáo.", "Quan niệm thượng đế là người điều khiển mọi quá trình vận động và phát triển của thế giới."], ans: 0 },
+      { id: 210, q: "Trong những năm 30 - 40 của thế kỷ XIX, địa vị chính trị của giai cấp công nhân đã trở thành", opts: ["lực lượng chính trị độc lập trong xã hội tư bản.", "lực lượng chủ yếu giữ tư liệu sản xuất của xã hội.", "một giai cấp bình đẳng với giai cấp tư bản.", "lực lượng sản xuất trong xã hội cũ."], ans: 0 },
+      { id: 211, q: "Nhân tố chính trị - xã hội quan trọng cho sự ra đời của Triết học Mác - Lênin là", opts: ["thực tiễn cách mạng của giai cấp vô sản.", "cuộc cách mạng khoa học kỹ thuật lần thứ nhất.", "sự ra đời của một số ngành khoa học xã hội.", "phong trào đấu tranh giành độc lập ở các nước thuộc địa."], ans: 0 },
+      { id: 212, q: "C.Mác và Ph.Ăngghen đã kế thừa nội dung cơ bản gì trong triết học của Hegel?", opts: ["Phép biện chứng.", "Chủ nghĩa duy tâm chủ quan.", "Phép siêu hình.", "Chủ nghĩa duy vật cổ đại."], ans: 0 },
+      { id: 213, q: "C.Mác và Ph.Ăngghen đã phê phán nội dung cơ bản gì trong triết học của Hegel?", opts: ["Thế giới quan duy tâm.", "Phép biện chứng.", "Thế giới quan duy vật.", "Phép siêu hình."], ans: 0 },
+      { id: 214, q: "C.Mác và Ph.Ăngghen đã kế thừa nội dung cơ bản gì trong triết học của Feuerbach?", opts: ["Thế giới quan duy vật.", "Thế giới quan duy tâm.", "Phép biện chứng.", "Phép siêu hình."], ans: 0 },
+      { id: 215, q: "Ý nghĩa của Định luật bảo toàn và chuyển hóa năng lượng; Học thuyết tế bào và Thuyết tiến hóa của Đácuyn đối với lý luận của chủ nghĩa Mác - Lênin là", opts: ["vạch ra tính thống nhất vật chất của thế giới, tính biện chứng của sự vận động và phát triển của nó.", "chống lại thuyết sáng thế của Thiên Chúa giáo.", "vạch ra tính thống nhất vật chất của thế giới nhưng không chỉ ra tính biện chứng của sự vận động và phát triển của nó.", "chống lại thuyết Hoài nghi luận."], ans: 0 },
+      { id: 216, q: "Thời kỳ nào C.Mác và Ph.Ăngghen đề xuất những nguyên lý triết học duy vật biện chứng và duy vật lịch sử?", opts: ["Thời kỳ 1844-1847.", "Thời kỳ 1848-1895.", "Thời kỳ 1841 - 1844.", "Thời kỳ 1820 - 1890."], ans: 0 },
+      { id: 217, q: "Phạm trù “Lao động tự tha hóa” được C.Mác đề cập lần đầu tiên trong tác phẩm nào?", opts: ["Bản thảo kinh tế - triết học năm 1844.", "Bộ Tư bản.", "Gia đình thần thánh.", "Phác thảo góp phần phê phán kinh tế chính trị học."], ans: 0 },
+      { id: 218, q: "Tại sao nói Hệ tư tưởng Đức (1845 - 1846) là tác phẩm đầu tiên chứa đựng hoàn chỉnh những quan điểm triết học của C.Mác và Ph.Ăngghen?", opts: ["Đã bao hàm những quan điểm duy vật biện chứng để giải thích về tự nhiên, xã hội và hoạt động nhận thức.", "Đã có những giải thích về phong trào công nhân quốc tế và sự phát triển nhanh chóng của chúng.", "Đã bắt đầu có sự tìm hiểu với toàn bộ triết học cổ điển Đức.", "Đã bắt đầu có sự phê phán đối với Hegel và Feuerbach."], ans: 0 },
+      { id: 219, q: "Thực chất cuộc cách mạng do C.Mác và Ph.Ăngghen thực hiện trong triết học là gì?", opts: ["Giải thích hiện thực về mặt triết học với cuộc đấu tranh cải tạo hiện thực bởi thực tiễn cách mạng.", "Thống nhất quan niệm duy vật về tự nhiên với quan niệm duy vật về đời sống xã hội.", "Thống nhất giữa chủ nghĩa duy vật với phép biện chứng.", "Tất cả các đáp án đều đúng."], ans: 3 },
+      { id: 220, q: "Tác phẩm nào của V.I. Lênin đưa ra chủ trương phát triển kinh tế trong thời kỳ quá độ tiến lên xây dựng chủ nghĩa xã hội ở Nga?", opts: ["Chính sách kinh tế mới.", "Sáng kiến vĩ đại.", "Những nhiệm vụ trước mắt của chính quyền Xô-viết.", "Chủ nghĩa đế quốc, giai đoạn tột cùng của chủ nghĩa tư bản."], ans: 0 },
+      { id: 221, q: "Triết học Mác - Lênin là gì?", opts: ["Là hệ thống quan điểm duy vật biện chứng về tự nhiên, xã hội và tư duy; trở thành thế giới quan phương pháp luận khoa học, cách mạng của giai cấp công nhân và nhân dân lao động trong nhận thức và cải tạo thế giới.", "Là hệ thống quan điểm về tự nhiên, xã hội và tư duy; trở thành thế giới quan và phương pháp luận khoa học, cách mạng của các giai cấp trong xã hội.", "Là hệ thống quan điểm duy vật về tự nhiên, xã hội; trở thành thế giới quan và phương pháp luận khoa học, cách mạng của giai cấp công nhân và nhân dân lao động trong nhận thức.", "Là hệ thống quan điểm duy vật về tự nhiên, xã hội; trở thành thế giới quan và phương pháp luận khoa học, cách mạng của giai cấp công nhân."], ans: 0 },
+      { id: 222, q: "Vai trò đặc biệt quan trọng của thế giới quan duy vật biện chứng là định hướng", opts: ["con người nhận thức đúng thế giới hiện thực.", "con người thay đổi thế giới.", "con người tác động thế giới thông qua hoạt động thực tiễn.", "con người hành động cải tạo thế giới."], ans: 0 },
+      { id: 223, q: "Tiền đề để xác lập nhân sinh quan tích cực là", opts: ["thế giới quan duy vật biện chứng.", "thế giới quan duy tâm.", "phương pháp biện chứng.", "phương pháp siêu hình."], ans: 0 },
+      { id: 224, q: "Vai trò của phương pháp luận duy vật biện chứng là gì?", opts: ["Phương pháp chung của toàn bộ nhận thức khoa học.", "Phương pháp toàn bộ của xã hội.", "Phương pháp thực hành của nhận thức.", "Phương pháp chung nhất của tư duy."], ans: 0 },
+      { id: 225, q: "Hạn chế của các quan niệm về phạm trù vật chất ở thời cổ đại là", opts: ["có tính trực quan, ngây thơ, chất phác.", "có tính chất duy tâm chủ quan.", "có tính khoa học.", "có tính duy tâm khách quan."], ans: 0 },
+      { id: 226, q: "Theo quan điểm của Triết học Mác - Lênin, phương thức tồn tại của vật chất là", opts: ["vận động, không gian, thời gian.", "không gian.", "ý thức.", "thời gian."], ans: 0 },
+      { id: 227, q: "Trường phái triết học nào quan niệm nguồn gốc của ý thức là “óc tiết ra ý thức như gan tiết ra mật”?", opts: ["Chủ nghĩa duy vật tầm thường thế kỷ XVIII.", "Chủ nghĩa duy tâm khách quan.", "Chủ nghĩa duy tâm chủ quan.", "Chủ nghĩa duy vật siêu hình thế kỷ XV - XVIII."], ans: 0 },
+      { id: 228, q: "Theo chủ nghĩa duy vật biện chứng, điều kiện cần và đủ cho sự ra đời của ý thức là", opts: ["nguồn gốc tự nhiên và xã hội.", "bộ não con người và thế giới bên ngoài tác động vào bộ não.", "lao động và ngôn ngữ.", "hoạt động thực tiễn của con người."], ans: 0 },
+      { id: 229, q: "Vai trò của lao động và ngôn ngữ đối với sự hình thành và phát triển của ý thức là gì?", opts: ["Làm chuyển biến dần bộ óc của loài vượn người thành bộ óc con người và tâm lý động vật thành ý thức con người.", "Làm chuyển biến bộ máy phát âm, trung tâm ngôn ngữ trong bộ óc con người được hình thành và phát triển.", "Là nhu cầu giao tiếp, trao đổi thông tin giữa các thành viên trong xã hội.", "Là khả năng con người sản xuất ra của cải vật chất và tinh thần."], ans: 0 },
+      { id: 230, q: "Sự phản ánh gì có tính chủ động lựa chọn thông tin, xử lý thông tin để tạo ra những thông tin mới, phát hiện ý nghĩa của thông tin?", opts: ["Ý thức.", "Khoa học.", "Ý chí.", "Tri thức."], ans: 0 },
+      { id: 231, q: "Điểm khác biệt giữa hình thức phản ánh ý thức và các hình thức phản ánh khác của thế giới vật chất là", opts: ["phản ánh có sự tích cực, sáng tạo.", "phản ánh mang tính thụ động.", "phản ánh có tính hợp lý.", "phản ánh có tính định hướng, lựa chọn."], ans: 0 },
+      { id: 232, q: "Chọn quan điểm đúng theo Triết học Mác - Lênin?", opts: ["Tình cảm phản ánh quan hệ giữa người với người và quan hệ giữa người với thế giới khách quan.", "Tình cảm là yếu tố quyết định trong kết cấu của ý thức.", "Tình cảm là sự cản trở không cho ý thức con người quyết đoán thực tiễn.", "Tình cảm không có ý nghĩa đối với hoạt động khoa học."], ans: 0 },
+      { id: 233, q: "Theo quan điểm của chủ nghĩa duy tâm, vai trò của vật chất đối với ý thức là gì?", opts: ["Ý thức là tồn tại duy nhất, tuyệt đối, là tính thứ nhất từ đó sinh ra tất cả.", "Khẳng định một chiều vai trò của vật chất sinh ra ý thức, quyết định ý thức, phủ nhận tính độc lập tương đối của ý thức.", "Ý thức có thể tác động trở lại vật chất thông qua hoạt động thực tiễn của con người.", "Vật chất quyết định ý thức, ý thức có tính độc lập tương đối và tác động trở lại vật chất."], ans: 0 },
+      { id: 234, q: "Đặc điểm của phép biện chứng duy vật là", opts: ["sự thống nhất hữu cơ giữa thế giới quan duy vật và phương pháp luận biện chứng.", "sự thống nhất giữa lý luận nhận thức và logic hình thức.", "sự thống nhất, phủ định các nguyên lý, quy luật, phạm trù của phép biện chứng.", "Tất cả các đáp án đều đúng."], ans: 0 },
+      { id: 235, q: "Tính khoa học và cách mạng rõ nét nhất của phép biện chứng duy vật Mác - Lênin thể hiện như thế nào?", opts: ["Không dừng lại ở sự giải thích thế giới mà còn là công cụ để nhận thức và cải tạo thế giới.", "Chứng minh được nguồn gốc và động lực của mọi sự phát triển của xã hội.", "Là công cụ khoa học nhất để nhận thức thế giới.", "Xác định triết học là khoa học của mọi khoa học."], ans: 0 },
+      { id: 236, q: "Theo Triết học Mác - Lênin, khái niệm nào được coi là trạng thái của các đối tượng khi sự thay đổi của đối tượng này không ảnh hưởng đến đối tượng khác, không làm chúng thay đổi?", opts: ["Cô lập.", "Liên hệ.", "Tác động.", "Mối liên hệ."], ans: 0 },
+      { id: 237, q: "Quan điểm siêu hình về mối liên hệ giữa các sự vật hiện tượng trong thế giới khách quan là", opts: ["các sự vật, hiện tượng tồn tại tách rời nhau, cái này bên cạnh cái kia, hết cái này đến cái kia, giữa chúng không có mối quan hệ ràng buộc quy định và chuyển hóa lẫn nhau, hoặc nếu có thì chỉ có mối liên hệ có tính ngẫu nhiên, bên ngoài.", "sự quy định, sự tác động và sự chuyển hóa lẫn nhau giữa các sự vật hiện tượng, hay giữa các mặt của một sự vật một hiện tượng trong thế giới khách quan.", "cơ sở của sự liên hệ, tác động qua lại giữa các sự vật hiện tượng là thượng đế.", "các sự vật hiện tượng có mối liên hệ qua lại với nhau trong thế giới khách quan."], ans: 0 },
+      { id: 238, q: "Chúng ta cần quán triệt nguyên tắc nào trong việc tìm hiểu nguyên lý về mối liên hệ phổ biến của Triết học Mác - Lênin?", opts: ["Nguyên tắc toàn diện.", "Nguyên tắc toàn diện và quan điểm thực tiễn.", "Nguyên tắc phát triển.", "Nguyên tắc lịch sử - cụ thể."], ans: 0 },
+      { id: 239, q: "Phạm trù nào dùng để chỉ hình thức hoạt động trí óc phổ biến của con người, là những mô hình tư tưởng phản ánh những thuộc tính và mối liên hệ vốn có ở tất cả các đối tượng hiện thực?", opts: ["Phạm trù triết học.", "Phạm trù chính trị học.", "Phạm trù kinh tế chính trị học.", "Phạm trù chủ nghĩa xã hội khoa học."], ans: 0 },
+      { id: 240, q: "Quan điểm của các nhà triết học duy thực về mối quan hệ giữa cái chung và cái riêng là", opts: ["cái chung tồn tại độc lập không phụ thuộc vào cái riêng.", "cái chung là bộ phận của cái riêng, phụ thuộc vào cái riêng để tồn tại.", "cái chung không tồn tại, chỉ là tên gọi, xưng danh của các đối tượng riêng lẻ.", "cái chung là cái toàn bộ, sâu sắc hơn cái riêng."], ans: 0 },
+      { id: 241, q: "Theo quan điểm duy vật biện chứng, mối quan hệ giữa cái chung và cái riêng là", opts: ["không có cái chung thuần túy, tồn tại bên ngoài cái riêng.", "cái chung tồn tại khách quan, bên ngoài cái riêng.", "cái riêng tồn tại khách quan không bao hàm cái chung.", "cái chung tồn tại khách quan, bên ngoài cái riêng; có cái chung tồn tại bên ngoài cái riêng."], ans: 0 },
+      { id: 242, q: "Theo quan điểm Triết học Mác - Lênin, luận điểm nào sau đây sai?", opts: ["Cái chung không phụ thuộc vào cái riêng và sinh ra cái riêng.", "Cái riêng là chỉ một sự vật, hiện tượng, quá trình riêng lẻ nhất định.", "Cái đơn nhất chỉ một yếu tố (thuộc tính) chỉ có ở một sự vật, hiện tượng, quá trình, được lặp lại bất kỳ một sự vật (hiện tượng, quá trình).", "Cái chung chỉ là một yếu tố (thuộc tính) không chỉ có ở một sự vật (hiện tượng, quá trình) này mà còn được lặp lại trong nhiều sự vật (hiện tượng, quá trình) khác nhau."], ans: 0 },
+      { id: 243, q: "Theo quan điểm duy vật biện chứng nguyên nhân, nguyên cớ và điều kiện có quan hệ như thế nào?", opts: ["Khác nhau nhưng có mối liên hệ với nhau.", "Hoàn toàn giống nhau.", "Tồn tại độc lập với nhau.", "Nguyên nhân, nguyên cớ sinh ra điều kiện."], ans: 0 },
+      { id: 244, q: "Theo phép biện chứng duy vật, phạm trù hình thức là", opts: ["dùng để chỉ phương thức tồn tại và phát triển của sự vật, hiện tượng; hệ thống các mối quan hệ cấu thành nên nội dung sự vật, hiện tượng và là cái biểu hiện cả bên trong và bên ngoài của sự vật, hiện tượng.", "dùng để chỉ bề ngoài của những sự vật hiện tượng như đường nét, màu sắc, kích thước.", "dùng để chỉ tính quy định khách quan vốn có, là sự thống nhất hữu cơ của các thuộc tính.", "sự biến đổi các thuộc tính bên ngoài của sự vật, hiện tượng."], ans: 0 },
+      { id: 245, q: "Theo phép biện chứng duy vật, phạm trù khả năng là", opts: ["tổng thể các tiền đề của sự biến đổi, sự hình thành của hiện thực mới, là cái có thể có, nhưng ngay lúc này còn chưa có.", "mọi tiền đề của sự biến đổi, sự hình thành của hiện thực mới của sự vật.", "cái có thể có, nhưng ngay lúc này còn chưa có.", "Tất cả sự biến đổi, sự hình thành của hiện thực mới của sự vật."], ans: 0 },
+      { id: 246, q: "Theo phép biện chứng duy vật, hiểu một cách đơn giản phạm trù hiện thực là gì?", opts: ["Các hiện tượng thể hiện bản chất đó.", "Cái đang có, đang tồn tại, gồm tất cả các sự vật, hiện tượng tồn tại khách quan trong thực tế.", "Các hiện tượng chủ quan đang tồn tại trong ý thức, là sự thống nhất biện chứng của bản chất.", "Bao gồm tất cả các đáp án."], ans: 1 },
+      { id: 247, q: "Hoạt động nào của con người làm thay đổi hiện thực khách quan, thông qua thực hiện các khả năng nhất định bằng cách tạo ra những điều kiện tương ứng?", opts: ["Hoạt động thực tiễn.", "Hoạt động khoa học.", "Hoạt động vật chất.", "Hoạt động tinh thần."], ans: 0 },
+      { id: 248, q: "Một trong những ý nghĩa phương pháp luận được rút ra từ việc nghiên cứu cặp phạm trù khả năng và hiện thực là gì?", opts: ["Trong hoạt động nhận thức và hoạt động thực tiễn phải lựa chọn khả năng trong số hiện có, trước hết phải chú ý đến khả năng gần, khả năng tất nhiên vì chúng dễ chuyển hóa thành hiện thực hơn.", "Trong hoạt động nhận thức và hoạt động thực tiễn chú ý tuyệt đối vai trò của nhân tố khách quan trong quá trình biến đổi khả năng thành hiện thực.", "Trong hoạt động nhận thức và hoạt động thực tiễn cần lựa chọn khả năng phù hợp của nhân tố khách quan trong quá trình biến đổi khả năng thành hiện thực.", "Trong hoạt động nhận thức và hoạt động thực tiễn cần xem xét các khả năng khác nhau trong quá trình biến đổi khả năng thành hiện thực."], ans: 0 },
+      { id: 249, q: "Chọn đáp án đúng về “Chất” của sự vật:", opts: ["Mỗi sự vật có nhiều chất, thậm chí vô số chất.", "Mỗi sự vật chỉ có một chất.", "Mọi sự biến đổi về lượng đều dẫn đến những biến đổi về chất.", "Mọi sự thay đổi đều có thể được coi là bước nhảy về chất."], ans: 0 },
+      { id: 250, q: "Dân gian có câu “Năng nhặt, chặt bị”, thể hiện quan niệm nào sau đây?", opts: ["Phải chú ý tới lượng để chuyển thành chất.", "Chỉ cần chú ý tới lượng.", "Phải chú ý tới chất.", "Chỉ cần chú ý tới độ."], ans: 0 },
+      { id: 251, q: "Chọn đáp án sai. Ý nghĩa phương pháp luận được rút ra trong quy luật chuyển hóa từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại:", opts: ["Không cần tích luỹ về lượng mà có thể thay đổi luôn chất của sự vật.", "Thay đổi chất của sự vật trên cơ sở tích luỹ về lượng.", "Phải kiên quyết thực hiện bước nhảy khi đã tới điểm nút.", "Phải chống tư tưởng rụt rè, bảo thủ."], ans: 0 },
+      { id: 252, q: "Căn cứ để chỉ ra mâu thuẫn đối kháng và mâu thuẫn không đối kháng trong sự tồn tại và phát triển của sự vật, hiện tượng là", opts: ["tính chất của lợi ích cơ bản là đối lập nhau trong mối quan hệ giữa các giai cấp ở một giai đoạn lịch sử nhất định trong xã hội.", "vai trò của mâu thuẫn đối với sự tồn tại phát triển của sự vật, hiện tượng.", "mối quan hệ của các mặt đối lập trong mỗi sự vật, hiện tượng.", "toàn bộ sự tồn tại và phát triển của sự vật, hiện tượng."], ans: 0 },
+      { id: 253, q: "Theo phép biện chứng duy vật, mối liên hệ giữa thống nhất và đấu tranh giữa các mặt đối lập là", opts: ["sự thống nhất và đấu tranh giữa các mặt đối lập này là nguyên nhân, động lực bên trong của sự vận động và phát triển, làm cho cái cũ mất đi và cái mới ra đời.", "không có “sự đấu tranh của các mặt đối lập” thì vẫn có “sự thống nhất của các mặt đối lập”.", "không có “sự thống nhất của các mặt đối lập” thì vẫn có “sự đấu tranh của các mặt đối lập”.", "sự đấu tranh của các mặt đối lập vừa tương đối, vừa tuyệt đối."], ans: 0 },
+      { id: 254, q: "Một trong những ý nghĩa phương pháp luận của việc tìm hiểu quy luật thống nhất và đấu tranh giữa các mặt đối lập là", opts: ["muốn phát hiện mâu thuẫn cần tìm ra thể thống nhất của các mặt đối lập trong sự vật, hiện tượng; từ đó tìm ra phương hướng, giải pháp đúng cho hoạt động nhận thức và thực tiễn.", "muốn tìm ra phương hướng, giải pháp cho hoạt động thực tiễn, không thừa nhận tính khách quan của mâu thuẫn, phát hiện mâu thuẫn và cần tìm ra sự khác nhau trong sự vật, hiện tượng.", "muốn tìm ra phương hướng, giải pháp cho hoạt động nhận thức, không thừa nhận tính khách quan của mâu thuẫn, cần tìm ra sự khác nhau trong sự vật, hiện tượng.", "muốn tìm ra phương hướng, giải pháp cho hoạt động nhận thức, thừa nhận tính chủ quan của mâu thuẫn."], ans: 0 },
+      { id: 255, q: "Quy luật nào chỉ ra khuynh hướng (đi lên), hình thức (xoáy ốc), kết quả (sự vật, hiện tượng mới ra đời từ sự vật, hiện tượng cũ) của sự phát triển của chúng thông qua sự thống nhất giữa tính thay đổi với tính kế thừa trong sự phát triển?", opts: ["Quy luật phủ định của phủ định.", "Quy luật về sự phù hợp của quan hệ sản xuất với tính chất và trình độ của lực lượng sản xuất.", "Quy luật chuyển hoá từ sự thay đổi về lượng dẫn đến sự thay đổi về chất và ngược lại.", "Quy luật thống nhất và đấu tranh của các mặt đối lập."], ans: 0 },
+      { id: 256, q: "Theo phép biện chứng duy vật, đặc điểm cơ bản của phủ định biện chứng là gì?", opts: ["Sau một số (ít nhất là hai) lần phủ định, sự vật, hiện tượng phát triển có tính chu kỳ theo đường xoáy ốc, trong đó giai đoạn sau vẫn bảo tồn những gì tích cực đã được tạo ra ở giai đoạn trước.", "Sau nhiều lần phủ định, sự vật, hiện tượng phát triển có tính chu kỳ theo đường xoáy ốc mà thực chất của sự phát triển đó là sự biến đổi.", "Sau vô số lần phủ định sự vật, hiện tượng phát triển, biến đổi cao hơn giai đoạn trước.", "Sau quá trình phủ định, sự vật, hiện tượng phát triển qua nhiều giai đoạn, trong đó giai đoạn sau vẫn bảo tồn những yếu tố đã được tạo ra ở giai đoạn trước."], ans: 0 },
+      { id: 257, q: "Số lượng các lần phủ định trong một chu kỳ phát triển của sự vật, hiện tượng là gì?", opts: ["Có thể nhiều hơn hai, tùy theo tính chất của quá trình phát triển cụ thể, nhưng ít nhất cũng phải qua hai lần mới dẫn đến sự ra đời của sự vật, hiện tượng mới.", "Ba lần phủ định dẫn đến sự ra đời của sự vật, hiện tượng mới.", "Không cần phủ định sự vật cũng phát triển và thay đổi cái mới.", "Một lần phủ định dẫn đến sự ra đời của sự vật, hiện tượng mới."], ans: 0 },
+      { id: 258, q: "Quan niệm: “Con nhà tông chẳng giống lông cũng giống cánh”, thể hiện quan điểm nào sau đây?", opts: ["Biện chứng.", "Siêu hình.", "Thông thường.", "Giản đơn."], ans: 0 },
+      { id: 259, q: "Quan niệm: “Gió nhà ai quai nhà nấy”, thể hiện quan điểm nào sau đây?", opts: ["Tính kế thừa.", "Tính khách quan.", "Tính đa dạng.", "Tính phổ biến."], ans: 0 },
+      { id: 260, q: "Một trong những ý nghĩa phương pháp luận của việc tìm hiểu quy luật phủ định của phủ định là gì?", opts: ["Nhận thức đầy đủ hơn về sự vật, hiện tượng mới ra đời phù hợp với quy luật phát triển, biểu hiện giai đoạn cao về chất trong sự phát triển.", "Nhận thức về sự vật, hiện tượng mới ra đời phù hợp với quy luật phát triển, biểu hiện giai đoạn thấp về chất trong sự phát triển.", "Nhận thức đầy đủ hơn về sự vật, hiện tượng mới ra đời phù hợp với quy luật phát triển của nó.", "Nhận thức sự vật, hiện tượng phát triển qua nhiều giai đoạn, trong đó giai đoạn sau vẫn được bảo tồn."], ans: 0 },
+      { id: 261, q: "Ý nghĩa phương pháp luận của việc tìm hiểu quy luật phủ định của phủ định là gì?", opts: ["Kế thừa có chọn lọc những yếu tố tích cực và hợp lý của sự vật, hiện tượng cũ làm cho nó phù hợp với xu thế vận động và phát triển của sự vật, hiện tượng mới.", "Sự vật, hiện tượng mới thắng sự vật, hiện tượng cũ, nhưng trong thời gian nào đó, sự vật, hiện tượng cũ còn mạnh hơn.", "Cần ủng hộ sự vật, hiện tượng mới, tạo điều kiện cho nó phát triển hợp quy luật.", "Bao gồm tất cả các đáp án."], ans: 3 },
+      { id: 262, q: "Chọn đáp án sai về nội dung của quy luật phủ định của phủ định?", opts: ["Phủ định biện chứng xóa bỏ hoàn toàn cái cũ.", "Phủ định biện chứng không đơn giản là xóa bỏ cái cũ.", "Phủ định biện chứng loại bỏ những yếu tố không thích hợp của cái cũ.", "Phủ định biện chứng giữ lại và cải tiến những yếu tố còn thích hợp của cái cũ."], ans: 0 },
+      { id: 263, q: "Theo quan điểm của Platon, khả năng nhận thức là", opts: ["khả năng của linh hồn vũ trụ.", "khả năng của con người.", "sự tổng hợp tri giác.", "bản chất của con người."], ans: 0 },
+      { id: 264, q: "Theo quan điểm của Hêghen, khả năng nhận thức là", opts: ["khả năng của tinh thần thế giới.", "khả năng của con người.", "sự tổng hợp tri giác.", "bản chất của con người."], ans: 0 },
+      { id: 265, q: "Đâu là quan niệm sai về nhận thức dưới góc độ của Triết học Mác - Lênin?", opts: ["Nhận thức chỉ biết được hiện tượng bề ngoài chứ không thể nắm được bản chất bên trong của sự vật.", "Nhận thức là sự phản ánh hiện thực khách quan vào bộ óc con người một cách năng động, sáng tạo.", "Nhận thức là hình ảnh chủ quan của thế giới khách quan.", "Nhận thức là sự phản ánh hiện thực khách quan vào bộ óc con người thông qua thực tiễn."], ans: 0 },
+      { id: 266, q: "Theo triết học Mác - Lênin, khách thể nhận thức là", opts: ["rộng hơn đối tượng nhận thức.", "hẹp hơn đối tượng nhận thức.", "có nội hàm bằng với đối tượng nhận thức.", "Bao gồm tất cả các đáp án."], ans: 0 },
+      { id: 267, q: "Đâu là quan niệm sai về thực tiễn dưới góc độ của Triết học Mác - Lênin?", opts: ["Thực tiễn là hoạt động vật chất và tinh thần của con người.", "Thực tiễn là nguồn gốc của nhận thức, vì thông qua hoạt động thực tiễn làm bộc lộ thuộc tính bản chất của đối tượng.", "Thực tiễn là động lực của nhận thức, vì nó đòi hỏi con người phải giải đáp những vấn đề đặt ra.", "Thực tiễn là tiêu chuẩn của chân lý."], ans: 0 },
+      { id: 268, q: "Chọn đáp án sai. Thực tiễn có vai trò như thế nào đối với nhận thức?", opts: ["Thực tiễn không có mối liên hệ với nhận thức.", "Thực tiễn là động lực của nhận thức.", "Thực tiễn là mục đích của nhận thức.", "Thực tiễn là cơ sở của nhận thức."], ans: 0 },
+      { id: 269, q: "Quan niệm “Không ai đếm cua trong lỗ” thể hiện quan điểm nào sau đây?", opts: ["Trong thực tiễn phải đặc biệt chú trọng hiện thực.", "Trong thực tiễn phải dựa vào hiện thực nhưng không bỏ qua khả năng.", "Phải chú ý đến khả năng để biến khả năng thành hiện thực.", "Tất cả đáp án đều sai."], ans: 1 },
+      { id: 270, q: "Theo Triết học Mác - Lênin, luận điểm nào sau đây là sai?", opts: ["Nhận thức cảm tính gắn liền với thực tiễn.", "Nhận thức cảm tính chưa phân biệt được cái bản chất với cái không bản chất.", "Nhận thức cảm tính phản ánh sai sự vật.", "Nhận thức cảm tính chưa phản ánh đầy đủ và sâu sắc sự vật."], ans: 2 },
+      { id: 271, q: "Theo Triết học Mác - Lênin, hình thức nhận thức tri giác là", opts: ["tổng hợp của nhiều cảm giác.", "sự kết nối trực tiếp từ bộ não con người.", "sự tưởng tượng của chủ thể nhận thức.", "những suy luận của chủ thể nhận thức với những tri thức được tích lũy trước đó."], ans: 0 },
+      { id: 272, q: "Đặc điểm cơ bản của giai đoạn nhận thức cảm tính là gì?", opts: ["Nhận thức mới chỉ phản ánh được cái hiện tượng, cái biểu hiện bên ngoài của sự vật cụ thể.", "Nhận thức được chiều sâu bên trong của sự vật, hiện tượng.", "Nhận thức được nội dung bên trong của sự vật, hiện tượng.", "Nhận thức được cái bản chất của sự vật, hiện tượng."], ans: 0 },
+      { id: 273, q: "Theo Triết học Mác - Lênin, hình thức tư duy suy luận là gì?", opts: ["Hình thức của tư duy liên kết các phán đoán lại với nhau để rút ra một tri thức mới.", "Những lập luận được suy ra từ sự quan sát ngẫu nhiên.", "Những suy đoán dựa trên một hiện tượng tự phát.", "Những liên kết được suy ra từ sự quan sát một hiện tượng."], ans: 0 },
+      { id: 274, q: "Theo Triết học Mác - Lênin, đặc điểm cơ bản của giai đoạn nhận thức lý tính là", opts: ["phản ánh trừu tượng, khái quát những đặc điểm chung, bản chất của các sự vật hiện tượng.", "kết quả của sự tổng hợp các đặc điểm, tính chất của một nhóm các sự vật.", "phản ánh được cái hiện tượng, cái biểu hiện bên ngoài của sự vật cụ thể.", "tri thức phù hợp giữa chủ thể nhận thức với hoạt động tinh thần của con người."], ans: 0 },
+      { id: 275, q: "Xác định đáp án đúng nhất. Trực quan sinh động và tư duy trừu tượng tồn tại như thế nào trong quá trình nhận thức?", opts: ["Vừa có tính độc lập tương đối, vừa có mối quan hệ biện chứng.", "Có tính độc lập tương đối, siêu hình.", "Trong mối quan hệ độc lập tuyệt đối với nhau.", "Không tác động qua lại với nhau."], ans: 0 },
+      { id: 276, q: "Theo Triết học Mác - Lênin, tính cụ thể của chân lý là gì?", opts: ["Luôn phản ánh sự vật, hiện tượng trong một điều kiện cụ thể.", "Luôn phản ánh sự vật, hiện tượng với những hoàn cảnh lịch sử cụ thể.", "Luôn phản ánh sự vật, hiện tượng trong một không gian và thời gian xác định.", "Bao gồm tất cả các đáp án."], ans: 3 },
+      { id: 277, q: "Xác định quan niệm sai về chân lý dưới góc độ của Triết học Mác - Lênin?", opts: ["Chân lý vừa có tính cụ thể, vừa có tính trừu tượng.", "Nội dung của chân lý có tính khách quan, hình thức biểu hiện mang tính chủ quan.", "Chân lý bao giờ cũng cụ thể, không có chân lý trừu tượng.", "Chân lý không phải bao giờ cũng thuộc về số đông."], ans: 2 },
+      { id: 278, q: "Chọn đáp án sai; theo Triết học Mác - Lênin, chân lý có tính chất", opts: ["trừu tượng.", "khách quan.", "tương đối.", "tuyệt đối."], ans: 0 },
+      { id: 279, q: "Theo C.Mác, điểm khác nhau cơ bản giữa các nền kinh tế dựa trên tiêu chí nào?", opts: ["Phương thức sản xuất.", "Quan hệ sản xuất.", "Tư liệu sản xuất.", "Phương tiện lao động."], ans: 0 },
+      { id: 280, q: "Tính chất của lực lượng sản xuất là", opts: ["tính chất cá nhân, hoặc tính chất xã hội hóa.", "tính chất xã hội, hoặc vai trò của xã hội hóa.", "tính chất cộng đồng, hoặc tính chất xã hội hóa cao.", "tính chất cộng đồng, hoặc tính chất xã hội hóa thấp."], ans: 0 },
+      { id: 281, q: "Điền từ vào chỗ trống để hoàn thiện nhận định sau của C.Mác: “Những quan hệ xã hội đều gắn liền với những lực lượng sản xuất. Do có những lực lượng sản xuất mới, loài người thay đổi phương thức sản xuất của mình, và do thay đổi phương thức sản xuất, cách kiếm sống của mình, loài người thay đổi tất cả những quan hệ xã hội của mình. Cái cối xay quay bằng tay đưa lại xã hội có lãnh chúa, cái cối xay chạy bằng hơi nước đưa lại xã hội có...”.", opts: ["nhà tư bản công nghiệp.", "nhà tư bản nông nghiệp.", "nhà nước phong kiến.", "nhà nước nguyên thủy."], ans: 0 },
+      { id: 282, q: "Sự phù hợp của quan hệ sản xuất với trình độ phát triển của lực lượng sản xuất đòi hỏi", opts: ["khách quan của nền sản xuất.", "khách quan ngẫu nhiên của nền sản xuất tinh thần.", "chủ quan của nền sản xuất.", "chủ quan ngẫu nhiên của nền sản xuất xã hội."], ans: 0 },
+      { id: 283, q: "Khuynh hướng của sản xuất là không ngừng biến đổi và phát triển. Sự biến đổi đó bao giờ cũng bắt đầu từ", opts: ["sự biến đổi, phát triển của lực lượng sản xuất.", "sự biến đổi, phát triển của quan hệ sản xuất về cách thức tổ chức quản lý.", "sự biến đổi, phát triển của quan hệ sở hữu tư liệu sản xuất.", "sự biến đổi, phát triển của quan hệ phân phối sản phẩm."], ans: 0 },
+      { id: 284, q: "Quy luật xã hội nào giữ vai trò quyết định đối với sự vận động, phát triển của xã hội?", opts: ["Quy luật về sự phù hợp của quan hệ sản xuất với trình độ phát triển của lực lượng sản xuất.", "Quy luật về sự phù hợp của quan hệ sản xuất với trình độ phát triển của quan hệ sản xuất.", "Quy luật về sự phù hợp của quan hệ sản xuất với trình độ phát triển của quan hệ phân phối sản phẩm.", "Quy luật về sự phù hợp của quan hệ sản xuất với trình độ phát triển của quan hệ sở hữu và cách thức tổ chức quản lý."], ans: 0 },
+      { id: 285, q: "Chủ trương thực hiện nhất quán cơ cấu kinh tế nhiều thành phần ở Việt Nam hiện nay là", opts: ["sự vận dụng đúng đắn quy luật về sự phù hợp của quan hệ sản xuất với trình độ phát triển của lực lượng sản xuất.", "sự vận dụng không đúng đắn quy luật về sự sai lầm của quan hệ sản xuất với trình độ phát triển của lực lượng sản xuất.", "sự vận dụng chủ quan quy luật về quan hệ sản xuất với trình độ phát triển của lực lượng sản xuất.", "sự vận dụng một cách tự phát quy luật về quan hệ sản xuất với trình độ phát triển của lực lượng sản xuất."], ans: 0 },
+      { id: 286, q: "Mô hình nào sau đây là sự vận dụng quy luật quan hệ sản xuất phù hợp với trình độ phát triển lực lượng sản xuất trong phát triển kinh tế ở Việt Nam hiện nay?", opts: ["Nền kinh tế thị trường định hướng xã hội chủ nghĩa.", "Nền kinh tế tự cấp, tự túc định hướng xã hội chủ nghĩa.", "Nền kinh tế kế hoạch hóa định hướng xã hội chủ nghĩa.", "Nền kinh tế tư bản chủ nghĩa."], ans: 0 },
+      { id: 287, q: "Cấu trúc của kiến trúc thượng tầng bao gồm", opts: ["toàn bộ những quan điểm tư tưởng về chính trị, pháp quyền, đạo đức, tôn giáo, nghệ thuật, triết học... cùng với những thiết chế xã hội tương ứng.", "toàn bộ những quan điểm tư tưởng về chính trị, tôn giáo, nghệ thuật, triết học... cùng với những thiết chế quan liêu.", "toàn bộ những quan điểm về tư tưởng chính trị, pháp quyền, đạo đức, triết học... cùng với những thiết chế chủ quan duy ý chí.", "toàn bộ những quan điểm về tư tưởng chính trị, pháp quyền, đạo đức, tôn giáo... cùng với những thiết chế ngẫu nhiên."], ans: 0 },
+      { id: 288, q: "Mối quan hệ giữa lĩnh vực kinh tế và lĩnh vực chính trị của xã hội được khái quát trong quy luật nào?", opts: ["Quy luật về mối quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng.", "Quy luật về mối quan hệ ngẫu nhiên, không phù hợp giữa cơ sở hạ tầng và kiến trúc thượng tầng.", "Quy luật về mối quan hệ chủ quan giữa cơ sở hạ tầng và kiến trúc thượng tầng.", "Quy luật về mối quan hệ tự phát giữa cơ sở hạ tầng và kiến trúc thượng tầng."], ans: 0 },
+      { id: 289, q: "Vai trò của kiến trúc thượng tầng là", opts: ["vai trò bảo vệ duy trì, củng cố lợi ích của giai cấp thống trị xã hội.", "vai trò tích cực, tự giác của ý thức, tư tưởng.", "sức mạnh vật chất của bộ máy tổ chức thể chế.", "Bao gồm tất cả các đáp án."], ans: 3 },
+      { id: 290, q: "Đặc trưng của kiến trúc thượng tầng xã hội chủ nghĩa là", opts: ["sự nhất trí về chính trị và tinh thần trong toàn xã hội.", "sự nhất trí về tư tưởng chính trị và kinh tế.", "sự nhất trí về kinh tế và văn hóa.", "sự nhất trí về khoa học và giáo dục."], ans: 0 },
+      { id: 291, q: "Điền vào chỗ trống để hoàn thiện định nghĩa giai cấp của V.I.Lênin: “Giai cấp là những tập đoàn người, mà một tập đoàn có thể ... của các tập đoàn khác, do địa vị khác nhau của họ trong một chế độ kinh tế xã hội nhất định”", opts: ["chiếm đoạt lao động.", "chiếm đoạt của cải.", "chiếm đoạt tư liệu sản xuất.", "chiếm đoạt tài sản."], ans: 2 },
+      { id: 292, q: "Theo Triết học Mác - Lênin, sự khác biệt cơ bản nhất giữa các giai cấp là", opts: ["quyền sở hữu tư liệu sản xuất.", "quyền tổ chức quản lý.", "quyền phân phối sản phẩm.", "quyền tham gia quản lý xã hội."], ans: 0 },
+      { id: 293, q: "Một giai cấp chỉ thực sự thực hiện quyền thống trị của nó đối với toàn xã hội khi nào?", opts: ["Nắm được tư liệu sản xuất chủ yếu và quyền lực nhà nước.", "Nắm được tư liệu sản xuất và tổ chức sản xuất.", "Nắm được giai cấp tiến bộ và thành tựu khoa học.", "Nắm được quyền lực nhà nước và thành tựu khoa học."], ans: 0 },
+      { id: 294, q: "Để xóa bỏ giai cấp trước hết phải xóa bỏ chế độ gì?", opts: ["Chế độ tư hữu.", "Chế độ người bóc lột người.", "Chế độ tư bản chủ nghĩa.", "Chế độ xã hội có phân chia thành đẳng cấp."], ans: 0 },
+      { id: 295, q: "Theo C.Mác, “sợi dây xuyên suốt toàn bộ lịch sử nhân loại” là gì?", opts: ["Đấu tranh giai cấp.", "Lực lượng sản xuất.", "Quan hệ sản xuất.", "Cơ sở hạ tầng."], ans: 0 },
+      { id: 296, q: "Thành tựu lớn nhất mà cuộc đấu tranh giai cấp đạt được là", opts: ["xóa bỏ quan hệ sản xuất cũ, xác lập phương thức sản xuất mới tiến bộ.", "trả thù giai cấp khác.", "làm thay đổi tư tưởng giai cấp cầm quyền.", "trả thù và làm thay đổi tư tưởng giai cấp cầm quyền."], ans: 0 },
+      { id: 297, q: "Theo Triết học Mác - Lênin, cuộc đấu tranh của giai cấp vô sản chia thành mấy giai đoạn cơ bản?", opts: ["Hai giai đoạn cơ bản.", "Ba giai đoạn cơ bản.", "Bốn giai đoạn cơ bản.", "Năm giai đoạn cơ bản."], ans: 1 },
+      { id: 298, q: "Đặc trưng cơ bản nhất của dân tộc là:", opts: ["ngôn ngữ.", "lao động.", "thống nhất về kinh tế.", "sống trên vùng lãnh thổ nhất định."], ans: 0 },
+      { id: 299, q: "Sự xuất hiện chế độ tư hữu; sự bất bình đẳng, sự phân hóa giai cấp diễn ra phổ biến; xuất hiện giai cấp thống trị và giai cấp bị thống trị, bắt đầu vào giai đoạn nào?", opts: ["Cuối của xã hội cộng sản nguyên thủy.", "Cuối của xã hội chiếm hữu nô lệ.", "Cuối của xã hội phong kiến.", "Cuối của xã hội tư bản chủ nghĩa."], ans: 0 },
+      { id: 300, q: "Theo Triết học Mác - Lênin, cuộc đấu tranh giai cấp đầu tiên mang tính quyết liệt thời cổ đại dẫn đến sự ra đời của nhà nước là", opts: ["giai cấp nô lệ và giai cấp chủ nô.", "giai cấp địa chủ và giai cấp nông dân.", "giai cấp tư sản và giai cấp vô sản.", "Tất cả các đáp án đều đúng."], ans: 0 }
+    ];
+
+    // ==================== ĐỊNH NGHĨA 6 PHẠM VI ÔN TẬP CHUẨN ====================
+    const SCOPES_CONFIG = [
+      {
+        id: 'all',
+        label: 'Toàn bộ phạm vi thi (300 câu: Chương 1, Chương 2 & Chương 3)',
+        shortLabel: 'Toàn bộ (300 câu)',
+        filterFn: (q) => q.id >= 1 && q.id <= 300
+      },
+      {
+        id: 'c1',
+        label: 'Chương 1: Khái luận về Triết học (54 câu: 1–30, 201–224)',
+        shortLabel: 'Chương 1 (54 câu)',
+        filterFn: (q) => (q.id >= 1 && q.id <= 30) || (q.id >= 201 && q.id <= 224)
+      },
+      {
+        id: 'c2_1',
+        label: 'Chương 2 - Phần I: Vật chất và Ý thức (57 câu: 31–78, 225–233)',
+        shortLabel: 'Chương 2 - P.I (57 câu)',
+        filterFn: (q) => (q.id >= 31 && q.id <= 78) || (q.id >= 225 && q.id <= 233)
+      },
+      {
+        id: 'c2_2',
+        label: 'Chương 2 - Phần II: Phép biện chứng duy vật (62 câu: 79–110, 234–262, 269)',
+        shortLabel: 'Chương 2 - P.II (62 câu)',
+        filterFn: (q) => (q.id >= 79 && q.id <= 110) || (q.id >= 234 && q.id <= 262) || q.id === 269
+      },
+      {
+        id: 'c2_3',
+        label: 'Chương 2 - Phần III: Lý luận nhận thức (36 câu: 111–130, 263–268, 270–278)',
+        shortLabel: 'Chương 2 - P.III (36 câu)',
+        filterFn: (q) => (q.id >= 111 && q.id <= 130) || (q.id >= 263 && q.id <= 268) || (q.id >= 270 && q.id <= 278)
+      },
+      {
+        id: 'c3',
+        label: 'Chương 3: Chủ nghĩa duy vật lịch sử (91 câu: 131–200, 279–300)',
+        shortLabel: 'Chương 3 (91 câu)',
+        filterFn: (q) => (q.id >= 131 && q.id <= 200) || (q.id >= 279 && q.id <= 300)
+      }
+    ];
+
+    // ==================== TRẠNG THÁI ỨNG DỤNG ====================
+    const STORAGE_LB_KEY = 'triet_mac_lenin_300_leaderboard_v1';
+    const STORAGE_USER_KEY = 'triet_mac_lenin_300_user_v1';
+
+    let appState = {
+      view: 'home', // 'home' | 'quiz' | 'result' | 'leaderboard'
+      selectedScope: 'all',
+      quizOrder: 'sequential', // 'sequential' | 'random'
+      displayMode: 'single', // 'single' | 'all'
+      instantFeedback: true, // Mặc định bật: Bấm vào ra đáp án luôn
+      autoNext: false,
+
+      // Dữ liệu bài đang làm
+      studentName: '',
+      classCode: '',
+      activeScopeLabel: '',
+      activeScopeId: 'all',
+      quizQuestions: [], // Danh sách câu hỏi trong đề hiện tại
+      userAnswers: {}, // { [questionId]: selectedOptionIndex }
+      currentIndex: 0,
+      elapsedSeconds: 0,
+      timerInterval: null,
+      autoNextTimeout: null,
+      isSubmitted: false,
+      reviewFilter: 'all' // 'all' | 'correct' | 'wrong' | 'skipped'
+    };
+
+    let dialogConfirmCallback = null;
+
+    // ==================== KHỞI TẠO BAN ĐẦU ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      initSeedLeaderboard();
+      restoreSavedUserInfo();
+      renderScopeSelector();
+      lucide.createIcons();
+    });
+
+    // Dữ liệu mẫu ban đầu cho Bảng xếp hạng
+    function initSeedLeaderboard() {
+      const existing = localStorage.getItem(STORAGE_LB_KEY);
+      if (!existing) {
+        const seedData = [
+          {
+            id: 'seed-1',
+            name: 'Trần Minh Quân',
+            classCode: 'DHDTMT22A',
+            scopeId: 'all',
+            scopeShort: 'Toàn bộ (300 câu)',
+            score: 9.73,
+            correct: 292,
+            total: 300,
+            seconds: 1845,
+            timestamp: Date.now() - 86400000
+          },
+          {
+            id: 'seed-2',
+            name: 'Lê Thị Thu Hà',
+            classCode: 'DHKTPM22B',
+            scopeId: 'all',
+            scopeShort: 'Toàn bộ (300 câu)',
+            score: 9.47,
+            correct: 284,
+            total: 300,
+            seconds: 2110,
+            timestamp: Date.now() - 72000000
+          },
+          {
+            id: 'seed-3',
+            name: 'Nguyễn Hoàng Nam',
+            classCode: 'DHDTMT22A_TCTA',
+            scopeId: 'c3',
+            scopeShort: 'Chương 3 (91 câu)',
+            score: 9.67,
+            correct: 88,
+            total: 91,
+            seconds: 640,
+            timestamp: Date.now() - 50000000
+          },
+          {
+            id: 'seed-4',
+            name: 'Phạm Ngọc Ánh',
+            classCode: 'DHKTPM22A',
+            scopeId: 'c2_2',
+            scopeShort: 'Chương 2 - P.II (62 câu)',
+            score: 9.52,
+            correct: 59,
+            total: 62,
+            seconds: 412,
+            timestamp: Date.now() - 36000000
+          },
+          {
+            id: 'seed-5',
+            name: 'Võ Quốc Bảo',
+            classCode: 'DHDTMT22A',
+            scopeId: 'c1',
+            scopeShort: 'Chương 1 (54 câu)',
+            score: 9.81,
+            correct: 53,
+            total: 54,
+            seconds: 318,
+            timestamp: Date.now() - 18000000
+          }
+        ];
+        localStorage.setItem(STORAGE_LB_KEY, JSON.stringify(seedData));
+      }
+    }
+
+    function restoreSavedUserInfo() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_USER_KEY) || 'null');
+        if (saved) {
+          if (saved.name) document.getElementById('input-username').value = saved.name;
+          if (saved.classCode) document.getElementById('input-classcode').value = saved.classCode;
+        }
+      } catch (e) {}
+    }
+
+    function renderScopeSelector() {
+      const container = document.getElementById('scope-radio-list');
+      container.innerHTML = SCOPES_CONFIG.map((scope) => {
+        const isChecked = appState.selectedScope === scope.id;
+        return `
+          <label onclick="selectScope('${scope.id}')" class="flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition-all ${
+            isChecked
+              ? 'border-blue-600 bg-blue-50/70 text-blue-900'
+              : 'border-slate-200 bg-white hover:border-slate-300 text-slate-700'
+          }">
+            <div class="mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+              isChecked ? 'border-blue-600' : 'border-slate-400'
+            }">
+              ${isChecked ? '<div class="w-2 h-2 rounded-full bg-blue-600"></div>' : ''}
+            </div>
+            <span class="text-xs sm:text-sm font-semibold leading-snug">${scope.label}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function selectScope(scopeId) {
+      appState.selectedScope = scopeId;
+      renderScopeSelector();
+    }
+
+    function setQuizOrder(order) {
+      appState.quizOrder = order;
+      const btnSeq = document.getElementById('order-btn-sequential');
+      const btnRnd = document.getElementById('order-btn-random');
+
+      if (order === 'sequential') {
+        btnSeq.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 text-sm font-semibold transition-all border-blue-600 bg-blue-50/80 text-blue-700 cursor-pointer';
+        btnRnd.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 text-sm font-semibold transition-all border-slate-200 bg-white text-slate-600 hover:border-slate-300 cursor-pointer';
+      } else {
+        btnRnd.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 text-sm font-semibold transition-all border-blue-600 bg-blue-50/80 text-blue-700 cursor-pointer';
+        btnSeq.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 text-sm font-semibold transition-all border-slate-200 bg-white text-slate-600 hover:border-slate-300 cursor-pointer';
+      }
+    }
+
+    function setDisplayMode(mode) {
+      appState.displayMode = mode;
+      const btnSingle = document.getElementById('mode-btn-single');
+      const btnAll = document.getElementById('mode-btn-all');
+      if (mode === 'single') {
+        btnSingle.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-blue-700 shadow-xs transition-all cursor-pointer';
+        btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+      } else {
+        btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-blue-700 shadow-xs transition-all cursor-pointer';
+        btnSingle.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+      }
+      updateAutoNextVisibility();
+    }
+
+    function setFeedbackMode(isInstant) {
+      appState.instantFeedback = isInstant;
+      const btnInstant = document.getElementById('feedback-btn-instant');
+      const btnExam = document.getElementById('feedback-btn-exam');
+
+      if (isInstant) {
+        btnInstant.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 text-sm font-semibold transition-all border-emerald-600 bg-emerald-50/80 text-emerald-800 cursor-pointer';
+        btnExam.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 text-sm font-semibold transition-all border-slate-200 bg-white text-slate-600 hover:border-slate-300 cursor-pointer';
+      } else {
+        btnExam.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 text-sm font-semibold transition-all border-blue-600 bg-blue-50/80 text-blue-700 cursor-pointer';
+        btnInstant.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 text-sm font-semibold transition-all border-slate-200 bg-white text-slate-600 hover:border-slate-300 cursor-pointer';
+      }
+      updateAutoNextVisibility();
+    }
+
+    function updateAutoNextVisibility() {
+      const wrapper = document.getElementById('auto-next-wrapper');
+      if (!wrapper) return;
+      if (appState.instantFeedback && appState.displayMode === 'single') {
+        wrapper.classList.remove('opacity-45', 'pointer-events-none');
+      } else {
+        wrapper.classList.add('opacity-45', 'pointer-events-none');
+      }
+    }
+
+    // ==================== ĐIỀU HƯỚNG MÀN HÌNH ====================
+    function navigateTo(viewName) {
+      // Nếu đang làm bài mà bấm chuyển sang tab Xếp hạng hoặc Trang chủ
+      if (appState.view === 'quiz' && !appState.isSubmitted && (viewName === 'home' || viewName === 'leaderboard')) {
+        openDialog({
+          title: 'Rời khỏi bài thi hiện tại?',
+          message: 'Bài làm của bạn chưa được nộp. Bạn có chắc chắn muốn rời khỏi màn hình làm bài không?',
+          confirmText: 'Rời khỏi',
+          isDanger: true,
+          onConfirm: () => {
+            stopTimer();
+            switchViewDOM(viewName);
+          }
+        });
+        return;
+      }
+      switchViewDOM(viewName);
+    }
+
+    function handleNavQuizClick() {
+      if (appState.quizQuestions.length > 0 && !appState.isSubmitted) {
+        switchViewDOM('quiz');
+      } else {
+        navigateTo('home');
+      }
+    }
+
+    function switchViewDOM(viewName) {
+      appState.view = viewName;
+      ['home', 'quiz', 'result', 'leaderboard'].forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+      });
+
+      const navQuiz = document.getElementById('nav-btn-quiz');
+      const navLb = document.getElementById('nav-btn-leaderboard');
+
+      if (viewName === 'leaderboard') {
+        navLb.className = 'px-3.5 sm:px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 bg-blue-50 text-blue-700 border border-blue-200/80 cursor-pointer';
+        navQuiz.className = 'px-3.5 sm:px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 cursor-pointer';
+        renderLeaderboard();
+      } else {
+        navQuiz.className = 'px-3.5 sm:px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 bg-blue-50 text-blue-700 border border-blue-200/80 cursor-pointer';
+        navLb.className = 'px-3.5 sm:px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 cursor-pointer';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    // ==================== THUẬT TOÁN FISHER-YATES SHUFFLE ====================
+    function fisherYatesShuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // ==================== BẮT ĐẦU ĐỀ MỚI ====================
+    function startNewQuiz(customQuestionList = null) {
+      const rawName = document.getElementById('input-username').value.trim();
+      const rawClass = document.getElementById('input-classcode').value.trim().toUpperCase();
+      const hintName = document.getElementById('hint-username');
+
+      let finalName = rawName;
+      if (!finalName) {
+        finalName = 'Sinh viên IUH';
+        document.getElementById('input-username').value = finalName;
+        hintName.textContent = 'Đã tự động điền tên mặc định "Sinh viên IUH".';
+        hintName.classList.remove('hidden');
+      } else {
+        hintName.classList.add('hidden');
+      }
+
+      const finalClass = rawClass || 'DHDTMT22A';
+      if (!rawClass) {
+        document.getElementById('input-classcode').value = finalClass;
+      }
+
+      // Lưu thông tin sinh viên cho lần sau
+      try {
+        localStorage.setItem(STORAGE_USER_KEY, JSON.stringify({ name: finalName, classCode: finalClass }));
+      } catch (e) {}
+
+      const scopeObj = SCOPES_CONFIG.find((s) => s.id === appState.selectedScope) || SCOPES_CONFIG[0];
+      let questionsPool = customQuestionList
+        ? [...customQuestionList]
+        : QUESTIONS_DATA.filter(scopeObj.filterFn);
+
+      if (!customQuestionList && appState.quizOrder === 'random') {
+        questionsPool = fisherYatesShuffle(questionsPool);
+      }
+
+      appState.studentName = finalName;
+      appState.classCode = finalClass;
+      appState.activeScopeId = customQuestionList ? 'retry_wrong' : scopeObj.id;
+      appState.activeScopeLabel = customQuestionList
+        ? `Ôn lại câu làm sai (${questionsPool.length} câu)`
+        : scopeObj.shortLabel;
+      appState.quizQuestions = questionsPool;
+      appState.userAnswers = {};
+      appState.currentIndex = 0;
+      appState.elapsedSeconds = 0;
+      appState.isSubmitted = false;
+      appState.autoNext = document.getElementById('toggle-auto-next').checked;
+
+      if (appState.autoNextTimeout) {
+        clearTimeout(appState.autoNextTimeout);
+        appState.autoNextTimeout = null;
+      }
+
+      // Cập nhật header thanh trạng thái làm bài
+      document.getElementById('quiz-student-name').textContent = appState.studentName;
+      document.getElementById('quiz-student-class').textContent = appState.classCode;
+      document.getElementById('quiz-scope-badge').textContent = appState.activeScopeLabel;
+      updateQuickInstantButtonUI();
+
+      startTimer();
+      switchViewDOM('quiz');
+      renderQuizWorkspace();
+    }
+
+    function toggleQuickInstantFeedback() {
+      appState.instantFeedback = !appState.instantFeedback;
+      setFeedbackMode(appState.instantFeedback);
+      updateQuickInstantButtonUI();
+      renderQuizWorkspace();
+    }
+
+    function updateQuickInstantButtonUI() {
+      const btn = document.getElementById('quiz-quick-instant-btn');
+      const legend = document.getElementById('palette-legend-desktop');
+      if (!btn) return;
+
+      if (appState.instantFeedback) {
+        btn.className = 'px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all flex items-center gap-1.5 bg-emerald-50 border-emerald-300 text-emerald-700 cursor-pointer';
+        btn.innerHTML = `
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Hiện đáp án: BẬT</span>
+          <span class="sm:hidden">Đáp án: BẬT</span>
+        `;
+        if (legend) {
+          legend.innerHTML = `
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs border-2 border-blue-600 inline-block"></span> Đang xem</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-600 inline-block"></span> Đúng</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-rose-600 inline-block"></span> Sai</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm</span>
+          `;
+        }
+      } else {
+        btn.className = 'px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all flex items-center gap-1.5 bg-slate-100 border-slate-200 text-slate-600 hover:bg-slate-200 cursor-pointer';
+        btn.innerHTML = `
+          <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Hiện đáp án: TẮT</span>
+          <span class="sm:hidden">Đáp án: TẮT</span>
+        `;
+        if (legend) {
+          legend.innerHTML = `
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs border-2 border-blue-600 inline-block"></span> Đang xem</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-blue-600 inline-block"></span> Đã làm</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm</span>
+          `;
+        }
+      }
+      lucide.createIcons();
+    }
+
+    // ==================== ĐỒNG HỒ ĐẾM GIỜ ====================
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+      appState.timerInterval = setInterval(() => {
+        appState.elapsedSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (appState.timerInterval) {
+        clearInterval(appState.timerInterval);
+        appState.timerInterval = null;
+      }
+      if (appState.autoNextTimeout) {
+        clearTimeout(appState.autoNextTimeout);
+        appState.autoNextTimeout = null;
+      }
+    }
+
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById('quiz-timer').textContent = formatTime(appState.elapsedSeconds);
+    }
+
+    // ==================== HIỂN THỊ KHU VỰC LÀM BÀI ====================
+    function renderQuizWorkspace() {
+      const total = appState.quizQuestions.length;
+      const answeredCount = Object.keys(appState.userAnswers).length;
+
+      document.getElementById('quiz-progress-text').textContent = `${answeredCount} / ${total}`;
+      document.getElementById('palette-summary-desktop').textContent = `${answeredCount}/${total} đã làm`;
+      document.getElementById('palette-summary-mobile').textContent = `${answeredCount}/${total} câu đã trả lời`;
+
+      const container = document.getElementById('quiz-questions-container');
+      const singleControls = document.getElementById('single-nav-controls');
+
+      if (appState.displayMode === 'single') {
+        singleControls.classList.remove('hidden');
+        const qObj = appState.quizQuestions[appState.currentIndex];
+        container.innerHTML = buildQuestionCardHTML(qObj, appState.currentIndex);
+
+        document.getElementById('single-q-indicator').textContent = `Câu ${appState.currentIndex + 1} / ${total}`;
+        document.getElementById('btn-prev-q').disabled = appState.currentIndex === 0;
+        document.getElementById('btn-next-q').disabled = appState.currentIndex === total - 1;
+      } else {
+        singleControls.classList.add('hidden');
+        container.innerHTML = appState.quizQuestions
+          .map((qObj, idx) => buildQuestionCardHTML(qObj, idx))
+          .join('');
+      }
+
+      renderQuestionPalettes();
+      lucide.createIcons();
+    }
+
+    function buildQuestionCardHTML(qObj, idx) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const selectedIdx = appState.userAnswers[qObj.id];
+      const hasAnswered = selectedIdx !== undefined;
+      const showInstant = appState.instantFeedback && hasAnswered;
+
+      const optionsHTML = qObj.opts
+        .map((optText, optIdx) => {
+          const isSelected = selectedIdx === optIdx;
+          const isCorrect = qObj.ans === optIdx;
+
+          let cardClass = 'border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/30 text-slate-800 cursor-pointer';
+          let badgeClass = 'bg-slate-100 text-slate-600 border-slate-200';
+          let statusIcon = '';
+
+          if (showInstant) {
+            if (isCorrect) {
+              cardClass = 'border-emerald-500 bg-emerald-50/90 text-emerald-950 font-semibold cursor-default shadow-2xs';
+              badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+              statusIcon = '<span class="ml-auto flex items-center gap-1 text-xs font-bold text-emerald-700 shrink-0"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Đáp án đúng</span>';
+            } else if (isSelected && !isCorrect) {
+              cardClass = 'border-rose-500 bg-rose-50/90 text-rose-950 font-medium cursor-default';
+              badgeClass = 'bg-rose-600 text-white border-rose-600';
+              statusIcon = '<span class="ml-auto flex items-center gap-1 text-xs font-bold text-rose-700 shrink-0"><i data-lucide="x-circle" class="w-4 h-4"></i> Bạn chọn sai</span>';
+            } else {
+              cardClass = 'border-slate-200 bg-slate-50/60 text-slate-400 cursor-default';
+            }
+          } else if (isSelected) {
+            cardClass = 'border-blue-600 bg-blue-50/80 text-blue-950 font-medium shadow-2xs cursor-pointer';
+            badgeClass = 'bg-blue-700 text-white border-blue-700';
+          }
+
+          return `
+            <button
+              type="button"
+              ${showInstant ? 'disabled' : ''}
+              onclick="selectAnswer(${qObj.id}, ${optIdx}, ${idx})"
+              class="option-card w-full text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-start gap-3 ${cardClass}"
+            >
+              <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${badgeClass}">
+                ${letters[optIdx]}
+              </span>
+              <span class="text-sm sm:text-[15px] leading-relaxed flex-1">${optText}</span>
+              ${statusIcon}
+            </button>
+          `;
+        })
+        .join('');
+
+      let instantBanner = '';
+      if (showInstant) {
+        const isUserRight = selectedIdx === qObj.ans;
+        instantBanner = isUserRight
+          ? `<div class="mt-3 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Chính xác! Đáp án đúng là <b>${letters[qObj.ans]}</b>.</span></div>`
+          : `<div class="mt-3 px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-rose-600 shrink-0"></i><span>Chưa chính xác! Bạn chọn <b>${letters[selectedIdx]}</b> — Đáp án đúng là <b>${letters[qObj.ans]}</b>.</span></div>`;
+      }
+
+      return `
+        <div id="q-card-${idx}" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold">
+                Câu ${idx + 1} <span class="text-blue-400 font-normal">(Gốc #${qObj.id})</span>
+              </span>
+              <h2 class="text-base sm:text-[17px] font-bold text-slate-900 leading-snug pt-1">
+                ${qObj.q}
+              </h2>
+            </div>
+          </div>
+          <div class="space-y-2.5 pt-1">
+            ${optionsHTML}
+          </div>
+          ${instantBanner}
+        </div>
+      `;
+    }
+
+    function selectAnswer(questionId, optionIdx, listIndex) {
+      // Nếu đang bật chế độ chấm ngay và câu này đã trả lời rồi thì khóa không cho chọn lại
+      if (appState.instantFeedback && appState.userAnswers[questionId] !== undefined) {
+        return;
+      }
+
+      appState.userAnswers[questionId] = optionIdx;
+      appState.currentIndex = listIndex;
+
+      if (appState.displayMode === 'single') {
+        renderQuizWorkspace();
+
+        // Tự động chuyển sang câu tiếp theo sau 1.2 giây nếu bật tùy chọn
+        if (appState.instantFeedback && appState.autoNext && listIndex < appState.quizQuestions.length - 1) {
+          if (appState.autoNextTimeout) clearTimeout(appState.autoNextTimeout);
+          appState.autoNextTimeout = setTimeout(() => {
+            if (appState.view === 'quiz' && !appState.isSubmitted && appState.currentIndex === listIndex) {
+              nextQuestion();
+            }
+          }, 1200);
+        }
+      } else {
+        // Cập nhật riêng card câu hỏi đó để giữ nguyên vị trí cuộn trên trang
+        const qObj = appState.quizQuestions[listIndex];
+        const cardEl = document.getElementById(`q-card-${listIndex}`);
+        if (cardEl) {
+          cardEl.outerHTML = buildQuestionCardHTML(qObj, listIndex);
+        }
+        const total = appState.quizQuestions.length;
+        const answeredCount = Object.keys(appState.userAnswers).length;
+        document.getElementById('quiz-progress-text').textContent = `${answeredCount} / ${total}`;
+        document.getElementById('palette-summary-desktop').textContent = `${answeredCount}/${total} đã làm`;
+        document.getElementById('palette-summary-mobile').textContent = `${answeredCount}/${total} câu đã trả lời`;
+        renderQuestionPalettes();
+        lucide.createIcons();
+      }
+    }
+
+    function renderQuestionPalettes() {
+      const html = appState.quizQuestions
+        .map((qObj, idx) => {
+          const userAns = appState.userAnswers[qObj.id];
+          const isAnswered = userAns !== undefined;
+          const isCurrent = appState.currentIndex === idx;
+
+          let btnStyle = 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+          if (isAnswered) {
+            if (appState.instantFeedback) {
+              btnStyle = userAns === qObj.ans
+                ? 'bg-emerald-600 text-white border-emerald-600 font-bold'
+                : 'bg-rose-600 text-white border-rose-600 font-bold';
+            } else {
+              btnStyle = 'bg-blue-600 text-white border-blue-600 font-bold';
+            }
+          }
+          if (isCurrent) {
+            btnStyle += ' ring-2 ring-blue-700 ring-offset-1';
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="jumpToQuestion(${idx})"
+              class="h-8 rounded-lg border text-xs font-semibold transition-all flex items-center justify-center cursor-pointer ${btnStyle}"
+            >
+              ${idx + 1}
+            </button>
+          `;
+        })
+        .join('');
+
+      document.getElementById('question-palette-desktop').innerHTML = html;
+      document.getElementById('question-palette-mobile').innerHTML = html;
+    }
+
+    function jumpToQuestion(idx) {
+      appState.currentIndex = idx;
+      toggleMobilePalette(false);
+
+      if (appState.displayMode === 'single') {
+        renderQuizWorkspace();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        renderQuestionPalettes();
+        const target = document.getElementById(`q-card-${idx}`);
+        if (target) {
+          const y = target.getBoundingClientRect().top + window.scrollY - 135;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function prevQuestion() {
+      if (appState.currentIndex > 0) {
+        appState.currentIndex--;
+        renderQuizWorkspace();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.currentIndex < appState.quizQuestions.length - 1) {
+        appState.currentIndex++;
+        renderQuizWorkspace();
+      }
+    }
+
+    function toggleMobilePalette(show) {
+      document.getElementById('mobile-palette-modal').classList.toggle('hidden', !show);
+    }
+
+    // Phím tắt bàn phím khi đang làm bài
+    document.addEventListener('keydown', (e) => {
+      if (appState.view !== 'quiz' || appState.isSubmitted) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+      const key = e.key.toUpperCase();
+      const qObj = appState.quizQuestions[appState.currentIndex];
+      if (!qObj) return;
+
+      if (key === 'A' || key === '1') selectAnswer(qObj.id, 0, appState.currentIndex);
+      else if (key === 'B' || key === '2') selectAnswer(qObj.id, 1, appState.currentIndex);
+      else if (key === 'C' || key === '3') selectAnswer(qObj.id, 2, appState.currentIndex);
+      else if (key === 'D' || key === '4') selectAnswer(qObj.id, 3, appState.currentIndex);
+      else if (e.key === 'ArrowLeft' && appState.displayMode === 'single') prevQuestion();
+      else if (e.key === 'ArrowRight' && appState.displayMode === 'single') nextQuestion();
+    });
+
+    // ==================== NỘP BÀI & CHẤM ĐIỂM ====================
+    function confirmExitQuiz() {
+      openDialog({
+        title: 'Thoát bài làm hiện tại?',
+        message: 'Tiến độ bài làm hiện tại sẽ không được lưu. Bạn có chắc chắn muốn quay về màn hình chính?',
+        confirmText: 'Thoát về trang chủ',
+        isDanger: true,
+        onConfirm: () => {
+          stopTimer();
+          appState.quizQuestions = [];
+          switchViewDOM('home');
+        }
+      });
+    }
+
+    function confirmSubmitQuiz() {
+      const total = appState.quizQuestions.length;
+      const answered = Object.keys(appState.userAnswers).length;
+      const unanswered = total - answered;
+
+      const msg = unanswered > 0
+        ? `Bạn đã trả lời <b>${answered}/${total}</b> câu (còn <b>${unanswered}</b> câu chưa làm). Bạn có chắc chắn muốn nộp bài ngay bây giờ?`
+        : `Bạn đã hoàn thành tất cả <b>${total}/${total}</b> câu hỏi. Xác nhận nộp bài và xem điểm?`;
+
+      openDialog({
+        title: 'Xác nhận nộp bài',
+        message: msg,
+        confirmText: 'Nộp bài ngay',
+        isDanger: false,
+        onConfirm: () => finalizeAndShowResult()
+      });
+    }
+
+    function finalizeAndShowResult() {
+      stopTimer();
+      appState.isSubmitted = true;
+
+      const total = appState.quizQuestions.length;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let skippedCount = 0;
+
+      appState.quizQuestions.forEach((qObj) => {
+        const userAns = appState.userAnswers[qObj.id];
+        if (userAns === undefined) {
+          skippedCount++;
+        } else if (userAns === qObj.ans) {
+          correctCount++;
+        } else {
+          wrongCount++;
+        }
+      });
+
+      const score10 = total > 0 ? Number(((correctCount / total) * 10).toFixed(2)) : 0;
+
+      // Lưu vào Bảng xếp hạng (trừ trường hợp làm lại các câu sai)
+      if (appState.activeScopeId !== 'retry_wrong') {
+        saveResultToLeaderboard({
+          id: 'res-' + Date.now(),
+          name: appState.studentName,
+          classCode: appState.classCode,
+          scopeId: appState.activeScopeId,
+          scopeShort: appState.activeScopeLabel,
+          score: score10,
+          correct: correctCount,
+          total: total,
+          seconds: appState.elapsedSeconds,
+          timestamp: Date.now()
+        });
+      }
+
+      // Cập nhật giao diện kết quả
+      document.getElementById('res-student-info').textContent = `${appState.studentName} • ${appState.classCode}`;
+      document.getElementById('res-scope-info').textContent = appState.activeScopeLabel;
+      document.getElementById('res-score-10').textContent = score10.toFixed(2);
+      document.getElementById('res-correct-count').textContent = `${correctCount} / ${total}`;
+      document.getElementById('res-wrong-count').textContent = wrongCount;
+      document.getElementById('res-skipped-count').textContent = skippedCount;
+      document.getElementById('res-time-taken').textContent = formatTime(appState.elapsedSeconds);
+
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      document.getElementById('btn-retry-wrong-count').textContent = wrongCount;
+      if (wrongCount === 0) {
+        retryBtn.classList.add('hidden');
+      } else {
+        retryBtn.classList.remove('hidden');
+      }
+
+      appState.reviewFilter = 'all';
+      setReviewFilter('all');
+      switchViewDOM('result');
+    }
+
+    function setReviewFilter(filterType) {
+      appState.reviewFilter = filterType;
+      ['all', 'correct', 'wrong', 'skipped'].forEach((t) => {
+        const btn = document.getElementById(`rev-filter-${t}`);
+        if (t === filterType) {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-700 text-white transition-all cursor-pointer';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer';
+        }
+      });
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const letters = ['A', 'B', 'C', 'D'];
+      const listEl = document.getElementById('review-questions-list');
+
+      const filtered = appState.quizQuestions
+        .map((qObj, idx) => ({ qObj, idx }))
+        .filter(({ qObj }) => {
+          const userAns = appState.userAnswers[qObj.id];
+          if (appState.reviewFilter === 'correct') return userAns === qObj.ans;
+          if (appState.reviewFilter === 'wrong') return userAns !== undefined && userAns !== qObj.ans;
+          if (appState.reviewFilter === 'skipped') return userAns === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+            Không có câu hỏi nào trong mục lọc này.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(({ qObj, idx }) => {
+          const userAns = appState.userAnswers[qObj.id];
+          const isSkipped = userAns === undefined;
+          const isCorrect = userAns === qObj.ans;
+
+          let statusBadge = '';
+          if (isSkipped) {
+            statusBadge = '<span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">Chưa làm</span>';
+          } else if (isCorrect) {
+            statusBadge = '<span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">Trả lời đúng</span>';
+          } else {
+            statusBadge = '<span class="px-2.5 py-0.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Trả lời sai</span>';
+          }
+
+          const optsHTML = qObj.opts
+            .map((optText, optIdx) => {
+              const isRightOpt = qObj.ans === optIdx;
+              const isUserOpt = userAns === optIdx;
+
+              let rowClass = 'border-slate-200 bg-white text-slate-600';
+              let badgeClass = 'bg-slate-100 text-slate-600';
+              let iconHTML = '';
+
+              if (isRightOpt) {
+                rowClass = 'border-emerald-500 bg-emerald-50/80 text-emerald-950 font-semibold';
+                badgeClass = 'bg-emerald-600 text-white';
+                iconHTML = '<span class="ml-auto text-xs font-bold text-emerald-700 flex items-center gap-1 shrink-0"><i data-lucide="check" class="w-4 h-4"></i> Đáp án đúng</span>';
+              } else if (isUserOpt && !isRightOpt) {
+                rowClass = 'border-rose-500 bg-rose-50/80 text-rose-950 font-medium';
+                badgeClass = 'bg-rose-600 text-white';
+                iconHTML = '<span class="ml-auto text-xs font-bold text-rose-700 flex items-center gap-1 shrink-0"><i data-lucide="x" class="w-4 h-4"></i> Bạn chọn</span>';
+              }
+
+              return `
+                <div class="p-3 rounded-xl border-2 flex items-start gap-3 ${rowClass}">
+                  <span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${badgeClass}">
+                    ${letters[optIdx]}
+                  </span>
+                  <span class="text-sm leading-relaxed flex-1">${optText}</span>
+                  ${iconHTML}
+                </div>
+              `;
+            })
+            .join('');
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3.5 shadow-2xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-lg">
+                  Câu ${idx + 1} (Gốc #${qObj.id})
+                </span>
+                ${statusBadge}
+              </div>
+              <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${qObj.q}</p>
+              <div class="space-y-2">${optsHTML}</div>
+            </div>
+          `;
+        })
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    function retryWrongQuestions() {
+      const wrongList = appState.quizQuestions.filter((qObj) => {
+        const userAns = appState.userAnswers[qObj.id];
+        return userAns !== undefined && userAns !== qObj.ans;
+      });
+      if (wrongList.length > 0) {
+        startNewQuiz(wrongList);
+      }
+    }
+
+    // ==================== BẢNG XẾP HẠNG ====================
+    function saveResultToLeaderboard(entry) {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORAGE_LB_KEY) || '[]');
+        // Giữ điểm cao nhất của mỗi cặp (Tên + Mã lớp + Phạm vi)
+        const existingIdx = list.findIndex(
+          (item) =>
+            item.name.toLowerCase() === entry.name.toLowerCase() &&
+            item.classCode === entry.classCode &&
+            item.scopeId === entry.scopeId
+        );
+
+        if (existingIdx !== -1) {
+          const old = list[existingIdx];
+          if (entry.score > old.score || (entry.score === old.score && entry.seconds < old.seconds)) {
+            list[existingIdx] = entry;
+          }
+        } else {
+          list.push(entry);
+        }
+
+        localStorage.setItem(STORAGE_LB_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function renderLeaderboard() {
+      const scopeFilter = document.getElementById('lb-filter-scope').value;
+      const searchQuery = document.getElementById('lb-search-query').value.trim().toLowerCase();
+      const tbody = document.getElementById('leaderboard-tbody');
+
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem(STORAGE_LB_KEY) || '[]');
+      } catch (e) {}
+
+      if (scopeFilter !== 'all_scopes') {
+        list = list.filter((item) => item.scopeId === scopeFilter);
+      }
+      if (searchQuery) {
+        list = list.filter(
+          (item) =>
+            item.name.toLowerCase().includes(searchQuery) ||
+            item.classCode.toLowerCase().includes(searchQuery)
+        );
+      }
+
+      // Sắp xếp điểm giảm dần, nếu bằng điểm xét thời gian tăng dần
+      list.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.seconds - b.seconds;
+      });
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-10 text-center text-slate-500 text-sm">
+              Chưa có dữ liệu xếp hạng phù hợp với bộ lọc hiện tại.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list
+        .map((item, idx) => {
+          const rank = idx + 1;
+          let rankDisplay = `<span class="font-bold text-slate-500">#${rank}</span>`;
+          if (rank === 1) {
+            rankDisplay = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-100 text-amber-700 font-extrabold text-xs border border-amber-300">1</span>`;
+          } else if (rank === 2) {
+            rankDisplay = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-extrabold text-xs border border-slate-300">2</span>`;
+          } else if (rank === 3) {
+            rankDisplay = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-orange-100 text-orange-700 font-extrabold text-xs border border-orange-300">3</span>`;
+          }
+
+          return `
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-3.5 px-4 text-center">${rankDisplay}</td>
+              <td class="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">${item.name}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-xs font-semibold">${item.classCode}</span>
+              </td>
+              <td class="py-3.5 px-4 text-xs text-slate-600 whitespace-nowrap">${item.scopeShort}</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-blue-700 whitespace-nowrap">${Number(item.score).toFixed(2)}</td>
+              <td class="py-3.5 px-4 text-center text-xs font-semibold text-emerald-700 whitespace-nowrap">${item.correct}/${item.total}</td>
+              <td class="py-3.5 px-4 text-right font-mono text-xs text-slate-600 whitespace-nowrap">${formatTime(item.seconds)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    // ==================== HỘP THOẠI XÁC NHẬN TÙY CHỈNH ====================
+    function openDialog({ title, message, confirmText = 'Đồng ý', isDanger = false, onConfirm }) {
+      document.getElementById('dialog-title').textContent = title;
+      document.getElementById('dialog-message').innerHTML = message;
+      const confirmBtn = document.getElementById('dialog-confirm-btn');
+      const iconWrap = document.getElementById('dialog-icon-wrap');
+
+      confirmBtn.textContent = confirmText;
+      if (isDanger) {
+        confirmBtn.className = 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-sm font-bold text-white cursor-pointer';
+        iconWrap.className = 'w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0';
+      } else {
+        confirmBtn.className = 'px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-sm font-bold text-white cursor-pointer';
+        iconWrap.className = 'w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0';
+      }
+
+      dialogConfirmCallback = onConfirm;
+      confirmBtn.onclick = () => {
+        closeDialog();
+        if (typeof dialogConfirmCallback === 'function') {
+          dialogConfirmCallback();
+        }
+      };
+
+      const dialog = document.getElementById('custom-dialog');
+      dialog.classList.remove('hidden');
+      dialog.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeDialog() {
+      const dialog = document.getElementById('custom-dialog');
+      dialog.classList.add('hidden');
+      dialog.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>
